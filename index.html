@@ -5,68 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PBM Productions | Mike Pacheco, video editor in New York</title>
 <meta name="description" content="Mike Pacheco turns podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos. New York, back in 24 to 48 hours.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PBM Productions">
 <meta property="og:description" content="Short captioned videos for podcasts, comedians, realtors and small businesses in New York.">
 <meta property="og:url" content="https://mikeyp170.github.io/pbmproductions/">
-<meta property="og:image" content="https://mikeyp170.github.io/pbmproductions/img/og.jpg">
+<meta property="og:image" content="https://mikeyp170.github.io/pbmproductions/img/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="img/favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#ffffff; --ink:#0a0a0c; --text:#1d1d1f; --grey:#6e6e73; --rule:#e8e8ea;
+    --black:#000; --white:#fff; --soft:#d9d9de; --grey:#9a9aa1; --rule:#26262a;
     --yellow:#ffd23f; --red:#e8463e;
-    --cap:"Montserrat",system-ui,sans-serif;
-    --body:"Montserrat",system-ui,sans-serif;
-    --logo:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --font:"Montserrat",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--paper);color:var(--text);font:500 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  html{-webkit-text-size-adjust:100%;background:var(--black)}
+  body{background:var(--black);color:var(--soft);font:500 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
   .page{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 
-  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0}
-  .logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink)}
-  .logo b{font:700 25px/1 var(--logo);letter-spacing:.01em}
-  .logo span{font:700 11px/1 var(--logo);letter-spacing:.14em;color:var(--red)}
-  .hmail{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #cfcfd3;padding-bottom:2px}
-  .hmail:hover{border-color:var(--ink)}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}
+  /* logo: a vertical reel frame with PBM stacked inside, rec dot top right */
+  .logo{--s:28px;display:flex;align-items:center;gap:calc(var(--s)*.42);text-decoration:none;color:var(--white)}
+  .logo .phone{position:relative;flex:none;width:calc(var(--s)*.95);height:calc(var(--s)*1.69);border:calc(var(--s)*.075) solid var(--white);border-radius:calc(var(--s)*.2);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .logo .phone i{font:900 calc(var(--s)*.4)/1.02 var(--font);font-style:normal}
+  .logo .phone{padding-top:calc(var(--s)*.1)}
+  .logo .phone::after{content:"";position:absolute;top:calc(var(--s)*.09);right:calc(var(--s)*.09);width:calc(var(--s)*.17);height:calc(var(--s)*.17);border-radius:50%;background:var(--red)}
+  .logo .wm{display:flex;flex-direction:column;gap:calc(var(--s)*.13)}
+  .logo .wm b{font:900 var(--s)/1 var(--font);letter-spacing:.02em}
+  .logo .wm span{font:800 calc(var(--s)*.4)/1 var(--font);letter-spacing:.16em}
+  .hmail{font-size:14px;font-weight:700;color:var(--white);text-decoration:none;border-bottom:2px solid var(--yellow);padding-bottom:3px}
   .hmail .short{display:none}
 
-  /* the headline is set the way the reels caption speech */
-  .hero{padding:clamp(44px,7.5vw,100px) 0 0}
-  h1{font:800 clamp(36px,6.4vw,86px)/1.42 var(--cap);letter-spacing:-.012em;color:#fff}
-  h1 .box{background:var(--ink);padding:.03em .26em .09em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  h1 .w{border-radius:.12em}
-  h1.play .w{color:#77777d}
-  h1.play .w.said{color:#fff}
-  h1.play .w.now{color:var(--ink);background:var(--yellow);padding:0 .1em;margin:0 -.1em}
+  /* headline set like the reels' hook titles: white line, then a red box line */
+  .hero{padding:clamp(48px,8vw,112px) 0 0}
+  h1{font:900 clamp(40px,7.4vw,100px)/1.08 var(--font);text-transform:uppercase;letter-spacing:-.01em;color:var(--white)}
+  h1 .line{display:block}
+  h1 .red{display:inline;background:var(--red);padding:.02em .16em .04em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.24}
+  h1 .w{border-radius:.1em}
+  h1.play .w{opacity:.3}
+  h1.play .w.said{opacity:1}
+  h1.play .w.now{opacity:1;color:var(--black);background:var(--yellow);padding:0 .08em;margin:0 -.08em}
   h1 .m{display:none}
-  .intro{max-width:50ch;margin-top:clamp(26px,3vw,38px);font-size:clamp(17px,1.4vw,20px);line-height:1.6}
+  .intro{max-width:46ch;margin-top:clamp(28px,3.4vw,44px);font-size:clamp(17px,1.5vw,21px);line-height:1.6;color:var(--soft)}
+  .intro strong{color:var(--white);font-weight:700}
 
   .work{padding:clamp(56px,7vw,96px) 0 clamp(80px,9vw,128px)}
   .hint{color:var(--grey);font-size:14px;margin-bottom:16px}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-  .frame{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;cursor:pointer}
+  .frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
   .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .track{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}
+  .track{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
   .track i{display:block;height:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
-  .snd{position:absolute;right:12px;bottom:15px;height:34px;padding:0 12px 0 10px;border:0;border-radius:8px;background:rgba(10,10,12,.78);color:#fff;font:700 12px/1 var(--body);display:flex;align-items:center;gap:7px;cursor:pointer}
+  .snd{position:absolute;right:12px;bottom:16px;height:36px;padding:0 13px 0 11px;border:0;border-radius:9px;background:rgba(0,0,0,.72);color:var(--white);font:800 12px/1 var(--font);display:flex;align-items:center;gap:7px;cursor:pointer}
   .snd svg{width:16px;height:16px}
-  .snd:focus-visible{outline-color:var(--yellow)}
-  .reel h2{font:700 17px/1.3 var(--body);color:var(--ink);margin-top:16px}
-  .reel p{color:var(--grey);font-size:14.5px;line-height:1.55;margin-top:4px;max-width:36ch}
+  .snd.on{background:var(--yellow);color:var(--black)}
+  .reel h2{font:800 19px/1.25 var(--font);color:var(--white);margin-top:18px}
+  .reel p{color:var(--grey);font-size:15px;line-height:1.55;margin-top:5px;max-width:36ch}
 
-  .offer{padding:0 0 clamp(80px,9vw,128px)}
-  .offer h2{font:800 clamp(28px,3.6vw,48px)/1.16 var(--body);letter-spacing:-.02em;color:var(--ink);max-width:22ch}
-  .offer a{display:inline-block;margin-top:26px;font:700 clamp(18px,2.1vw,28px)/1.3 var(--body);font-size:min(clamp(18px,2.1vw,28px),calc((100vw - 44px) / 19));color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;overflow-wrap:anywhere}
-  .offer a:hover{text-decoration-color:var(--yellow)}
+  .offer{padding:0 0 clamp(88px,10vw,140px)}
+  .offer h2{font:800 clamp(28px,3.8vw,52px)/1.14 var(--font);letter-spacing:-.02em;color:var(--white);max-width:21ch}
+  .cta{display:inline-block;margin-top:30px;background:var(--yellow);color:var(--black);text-decoration:none;border-radius:12px;padding:16px 22px 17px;
+    font:800 clamp(16px,1.9vw,24px)/1.2 var(--font);font-size:min(clamp(16px,1.9vw,24px),calc((100vw - 84px) / 19));overflow-wrap:anywhere}
+  .cta:hover{background:var(--white)}
 
   footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--grey);font-size:12.5px;line-height:1.65}
   footer p + p{margin-top:8px;max-width:110ch}
@@ -75,11 +82,12 @@
     .grid{grid-template-columns:1fr;gap:56px;max-width:440px}
   }
   @media (max-width:700px){
+    h1{font-size:clamp(30px,10.6vw,64px)}
     h1 .d{display:none}
     h1 .m{display:inline}
   }
   @media (max-width:420px){
-    .logo span{display:none}
+    .logo{--s:24px}
     .hmail .long{display:none}
     .hmail .short{display:inline}
   }
@@ -89,14 +97,14 @@
 <div class="page">
 
 <header>
-  <a class="logo" href="#" aria-label="PBM Productions"><b>PBM</b><span>PRODUCTIONS</span></a>
+  <a class="logo" href="#" aria-label="PBM Productions"><span class="phone" aria-hidden="true"><i>P</i><i>B</i><i>M</i></span><span class="wm" aria-hidden="true"><b>PBM</b><span>PRODUCTIONS</span></span></a>
   <a class="hmail" href="mailto:michaelpachecoediting@gmail.com"><span class="long">michaelpachecoediting@gmail.com</span><span class="short">Email me</span></a>
 </header>
 
 <main>
   <section class="hero">
-    <h1><span class="box"><span class="w">Short</span> <span class="w">videos</span><br class="m"> <span class="w">people</span><br class="d"> <span class="w">watch</span><br class="m"> <span class="w">to</span> <span class="w">the</span> <span class="w">end.</span></span></h1>
-    <p class="intro">I'm Mike Pacheco, a video editor in New York. I turn podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos, back in 24 to 48 hours. I also edit for Can We Kick It, a true storytelling show in Harlem.</p>
+    <h1><span class="line"><span class="w">Short</span> <span class="w">videos</span><br> <span class="w">people</span></span> <span class="line"><span class="red"><span class="w">watch</span><br class="m"> <span class="w">to</span> <span class="w">the</span> <span class="w">end.</span></span></span></h1>
+    <p class="intro">I'm Mike Pacheco, a video editor in New York. I already edit for several clients, including Can We Kick It, a true storytelling show in Harlem. I turn podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos, back in 24 to 48 hours.</p>
   </section>
 
   <section class="work" aria-label="Sample edits">
@@ -122,7 +130,7 @@
       </article>
       <article class="reel">
         <div class="frame">
-          <video src="reels/standup.mp4" poster="img/standup.jpg" muted loop playsinline preload="none" aria-label="Stand-up clip sample"></video>
+          <video src="reels/standup.mp4?v=2" poster="img/standup.jpg?v=2" muted loop playsinline preload="none" aria-label="Stand-up clip sample"></video>
           <div class="track" aria-hidden="true"><i></i></div>
           <button class="snd" type="button"></button>
         </div>
@@ -133,8 +141,8 @@
   </section>
 
   <section class="offer" aria-label="Contact">
-    <h2>Send me a video you already posted and I'll cut a reel from it for free.</h2>
-    <a href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel">michaelpachecoediting@gmail.com</a>
+    <h2>Send me a video you already posted. I'll cut a reel from it for free.</h2>
+    <a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel">michaelpachecoediting@gmail.com</a>
   </section>
 </main>
 
@@ -162,13 +170,14 @@
     setTimeout(step, 500);
   })();
 
-  const ON  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
-  const OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>';
+  const ON  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+  const OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>';
   const reels = [...document.querySelectorAll('.frame')].map(f => ({f, v: f.querySelector('video'), b: f.querySelector('.snd'), bar: f.querySelector('.track i')}));
 
   function label(r){
     const m = r.v.muted;
     r.b.innerHTML = (m ? OFF : ON) + (m ? 'Sound off' : 'Sound on');
+    r.b.classList.toggle('on', !m);
     r.b.setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off');
   }
   function toggle(r){
