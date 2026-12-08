@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PBM Productions | Mike Pacheco, video editor in New York</title>
+<title>PBM | Mike Pacheco, video editor in New York</title>
 <meta name="description" content="Mike Pacheco turns podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos. New York, back in 24 to 48 hours.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ff2d7a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PBM Productions">
+<meta property="og:title" content="PBM">
 <meta property="og:description" content="Short captioned videos for podcasts, comedians, realtors and small businesses in New York.">
 <meta property="og:url" content="https://mikeyp170.github.io/pbmproductions/">
-<meta property="og:image" content="https://mikeyp170.github.io/pbmproductions/img/og.jpg?v=3">
+<meta property="og:image" content="https://mikeyp170.github.io/pbmproductions/img/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="img/favicon.png?v=2">
@@ -21,19 +21,22 @@
   @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;
     src:url(fonts/archivo-latin.woff2) format("woff2")}
   :root{
-    --black:#000; --ink:#f4f4f2; --soft:#c8c8ce; --grey:#8d8d94; --rule:#1f1f23;
-    --yellow:#ffd23f; --red:#e8463e;
+    --white:#fff;
+    --bg:#ff2d7a; --fg:#000; --text:#000; --muted:rgba(0,0,0,.74); --rule:rgba(0,0,0,.18); --hdr:rgba(255,45,122,.86);
+    --box:#000; --boxfg:#fff; --band:#000; --bandfg:#fff; --dot1:#ff2d7a; --dot2:#fff;
+    --accent:#000; --accentfg:#fff; --frame:#000; --logodot:#fff; --focus:#000;
+    --offer:#fff; --offerfg:#000; --ctabg:#000; --ctafg:#fff; --ctahover:#ff2d7a; --offerfocus:#000; --offerrule:rgba(0,0,0,.16);
     --font:"Archivo",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
     --ease-out:cubic-bezier(.22,1,.36,1);      /* reveals, hovers */
     --ease-wipe:cubic-bezier(.76,0,.24,1);     /* wipes */
     --r-card:16px; --r-ctl:10px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%;background:var(--black)}
-  body{background:var(--black);color:var(--soft);font:450 17px/1.6 var(--font);font-stretch:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-  ::selection{background:var(--yellow);color:#000}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{background:var(--bg);color:var(--text);font:450 17px/1.6 var(--font);font-stretch:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  ::selection{background:var(--fg);color:var(--bg)}
   a{color:inherit}
-  :focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:6px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
   .page{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 
   /* film grain: static, very faint */
@@ -42,59 +45,68 @@
 
   /* header: sticks, blurs once you scroll */
   header{position:sticky;top:0;z-index:20;transition:background-color .4s var(--ease-out),border-color .4s var(--ease-out);border-bottom:1px solid transparent}
-  header.stuck{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--rule)}
+  header.stuck{background:var(--hdr);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--rule)}
   .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
-  .logo{--s:28px;display:flex;align-items:center;gap:calc(var(--s)*.42);text-decoration:none;color:var(--ink)}
-  .logo .phone{position:relative;flex:none;width:calc(var(--s)*.95);height:calc(var(--s)*1.69);border:calc(var(--s)*.075) solid var(--ink);border-radius:calc(var(--s)*.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:calc(var(--s)*.1)}
+  .logo{--s:28px;display:flex;align-items:center;gap:calc(var(--s)*.42);text-decoration:none;color:var(--fg)}
+  .logo .phone{position:relative;flex:none;width:calc(var(--s)*.95);height:calc(var(--s)*1.69);border:calc(var(--s)*.075) solid var(--fg);border-radius:calc(var(--s)*.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:calc(var(--s)*.1)}
   .logo .phone i{font:900 calc(var(--s)*.4)/1.02 var(--font);font-style:normal}
-  .logo .phone::after{content:"";position:absolute;top:calc(var(--s)*.09);right:calc(var(--s)*.09);width:calc(var(--s)*.17);height:calc(var(--s)*.17);border-radius:50%;background:var(--red)}
+  .logo .phone::after{content:"";position:absolute;top:calc(var(--s)*.09);right:calc(var(--s)*.09);width:calc(var(--s)*.17);height:calc(var(--s)*.17);border-radius:50%;background:var(--logodot)}
   .logo .wm{display:flex;flex-direction:column;gap:calc(var(--s)*.13)}
   .logo .wm b{font:900 var(--s)/1 var(--font);letter-spacing:.02em}
-  .logo .wm span{font:800 calc(var(--s)*.4)/1 var(--font);letter-spacing:.16em}
-  .hmail{position:relative;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;padding-bottom:4px}
-  .hmail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--yellow);transform-origin:right;transition:transform .5s var(--ease-wipe)}
+  .hmail{position:relative;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;padding-bottom:4px}
+  .hmail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform-origin:right;transition:transform .5s var(--ease-wipe)}
   .hmail:hover::after{transform:scaleX(0)}
   .hmail .short{display:none}
 
   /* display type: tall condensed caps, the way the reels title a hook */
-  .disp{font-family:var(--font);font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.004em;color:var(--ink)}
+  .disp{font-family:var(--font);font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.004em;color:var(--fg)}
   .ln{display:block;overflow:hidden;overflow-x:visible;overflow-y:clip;padding:.05em 0 .01em;margin:-.05em 0 -.01em}
   .ln .in{display:inline-block;white-space:nowrap}
   .ln.red{overflow:visible}
-  .ln.red .in{background:var(--red);color:#fff;padding:.02em .14em 0;border-radius:.07em;margin:.03em 0 .03em -.03em}
+  .ln.red .in{background:var(--box);color:var(--boxfg);padding:.02em .14em 0;border-radius:.07em;margin:.03em 0 .03em -.03em}
   .m{display:none}
 
   .hero{padding:clamp(56px,9vw,136px) 0 0;container-type:inline-size}
-  .offer{container-type:inline-size}
+  .offer .page{container-type:inline-size}
   h1.disp{font-size:clamp(40px,10.9vw,144px);line-height:.88}
-  .intro{max-width:44ch;margin-top:clamp(32px,4vw,56px);font-size:clamp(17px,1.45vw,21px);line-height:1.58;color:var(--soft)}
+  .intro{max-width:44ch;margin-top:clamp(32px,4vw,56px);font-size:clamp(17px,1.45vw,21px);line-height:1.58;color:var(--text)}
 
-  .work{padding:clamp(72px,9vw,136px) 0 clamp(96px,11vw,168px)}
-  .hint{color:var(--grey);font-size:14px;margin-bottom:18px}
+  /* moving strip: what he cuts, scrolling steadily under the headline */
+  .ticker{margin-top:clamp(56px,7vw,104px);background:var(--band);color:var(--bandfg);overflow:hidden;padding:16px 0 15px;white-space:nowrap}
+  .ticker .run{display:inline-flex;align-items:center;animation:run 38s linear infinite;will-change:transform}
+  .ticker span{font:900 clamp(22px,2.6vw,34px)/1 var(--font);font-stretch:62%;text-transform:uppercase;letter-spacing:.01em;padding:0 .55em}
+  .ticker b{flex:none;width:.42em;height:.42em;border-radius:50%;background:var(--dot1);font-size:clamp(22px,2.6vw,34px)}
+  .ticker b:nth-of-type(2n){background:var(--dot2)}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  .work{padding:clamp(64px,8vw,120px) 0 clamp(96px,11vw,168px)}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:18px}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
   .frame{position:relative;aspect-ratio:9/16;width:100%;max-width:calc((100vh - 140px) * 9 / 16);max-width:calc((100svh - 140px) * 9 / 16);border-radius:var(--r-card);overflow:hidden;background:#0d0d0f;cursor:pointer;
-    box-shadow:0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .4s var(--ease-out)}
-  .frame:hover{box-shadow:0 0 0 1px rgba(255,255,255,.34)}
+    box-shadow:0 0 0 3px var(--frame);transition:box-shadow .4s var(--ease-out)}
+  .frame:hover{box-shadow:0 0 0 3px var(--frame),0 0 0 7px var(--accent)}
   .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .track{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.16)}
-  .track i{display:block;height:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
+  .track i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
   .snd{position:absolute;right:12px;bottom:16px;height:36px;padding:0 13px 0 11px;border:0;border-radius:var(--r-ctl);background:rgba(0,0,0,.66);
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 12.5px/1 var(--font);display:flex;align-items:center;gap:7px;cursor:pointer;
     transition:background-color .3s var(--ease-out),color .3s var(--ease-out)}
   .snd svg{width:16px;height:16px}
-  .snd[aria-pressed="true"]{background:var(--yellow);color:#000}
-  .reel h2{font:800 21px/1.2 var(--font);font-stretch:100%;color:var(--ink);margin-top:20px;letter-spacing:-.005em}
-  .reel p{color:var(--grey);font-size:15.5px;line-height:1.55;margin-top:6px;max-width:36ch}
+  .snd[aria-pressed="true"]{background:var(--accent);color:var(--accentfg)}
+  .reel h2{font:800 21px/1.2 var(--font);font-stretch:100%;color:var(--fg);margin-top:20px;letter-spacing:-.005em}
+  .reel p{color:var(--muted);font-size:15.5px;line-height:1.55;margin-top:6px;max-width:36ch}
 
-  .offer{padding:0 0 clamp(104px,12vw,180px)}
-  .offer .disp{font-size:clamp(34px,6.15vw,81px);line-height:.9}
-  .cta{position:relative;display:inline-block;overflow:hidden;margin-top:clamp(28px,3.4vw,44px);background:var(--yellow);color:#000;text-decoration:none;
+  .offer{background:var(--offer);color:var(--offerfg);padding:clamp(88px,10vw,150px) 0 clamp(96px,11vw,160px)}
+  .offer .disp{font-size:clamp(34px,6.15vw,81px);line-height:.9;color:var(--offerfg)}
+  .offer :focus-visible,footer :focus-visible{outline-color:var(--offerfocus)}
+  .cta{position:relative;display:inline-block;overflow:hidden;margin-top:clamp(28px,3.4vw,44px);background:var(--ctabg);color:var(--ctafg);text-decoration:none;
     border-radius:var(--r-ctl);padding:18px 24px 19px;isolation:isolate;
     font:700 clamp(16px,1.6vw,22px)/1.2 var(--font);font-size:min(clamp(16px,1.6vw,22px),calc((100vw - 88px) / 18.5));overflow-wrap:anywhere}
-  .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease-wipe)}
+  .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ctahover);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease-wipe)}
   .cta:hover::before{transform:scaleX(1);transform-origin:left}
 
-  footer{border-top:1px solid var(--rule);padding:28px 0 44px;color:var(--grey);font-size:13px;line-height:1.65}
+  footer{background:var(--offer);color:var(--offerfg);font-size:13px;line-height:1.65}
+  footer .page{border-top:1px solid var(--offerrule);padding-top:28px;padding-bottom:44px}
   footer p + p{margin-top:8px;max-width:110ch}
 
   /* motion: one load sequence, then reveals as things scroll in. Steady: no zooms, no bounce */
@@ -133,6 +145,7 @@
     .logo{--s:24px}
   }
   @media (prefers-reduced-motion:reduce){
+    .ticker .run{animation:none}
     *,*::before,*::after{transition-duration:.001ms!important;transition-delay:0s!important;animation-duration:.001ms!important;scroll-behavior:auto!important}
   }
 </style>
@@ -141,13 +154,13 @@
 
 <header>
   <div class="page bar">
-    <a class="logo" href="#top" aria-label="PBM Productions"><span class="phone" aria-hidden="true"><i>P</i><i>B</i><i>M</i></span><span class="wm" aria-hidden="true"><b>PBM</b><span>PRODUCTIONS</span></span></a>
+    <a class="logo" href="#top" aria-label="PBM"><span class="phone" aria-hidden="true"><i>P</i><i>B</i><i>M</i></span><span class="wm" aria-hidden="true"><b>PBM</b></span></a>
     <a class="hmail" href="mailto:michaelpachecoediting@gmail.com"><span class="long">michaelpachecoediting@gmail.com</span><span class="short">Email me</span></a>
   </div>
 </header>
 
-<div class="page">
 <main>
+  <div class="page">
   <section class="hero">
     <h1 class="disp" aria-label="Short videos people watch to the end.">
       <span class="d" aria-hidden="true">
@@ -163,7 +176,11 @@
     </h1>
     <p class="intro">I'm Mike Pacheco, a video editor in New York. I turn podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos, back in 24 to 48 hours.</p>
   </section>
+  </div>
 
+  <div class="ticker" aria-hidden="true"><div class="run"><span>Podcast clips</span><b></b><span>Stand-up sets</span><b></b><span>Listing tours</span><b></b><span>Small business</span><b></b><span>Word-by-word captions</span><b></b><span>Back in 24 to 48 hours</span><b></b><span>Podcast clips</span><b></b><span>Stand-up sets</span><b></b><span>Listing tours</span><b></b><span>Small business</span><b></b><span>Word-by-word captions</span><b></b><span>Back in 24 to 48 hours</span><b></b></div></div>
+
+  <div class="page">
   <section class="work" aria-label="Sample edits">
     <p class="hint">Three sample edits. Tap one for sound.</p>
     <div class="grid">
@@ -196,8 +213,10 @@
       </article>
     </div>
   </section>
+  </div>
 
   <section class="offer rv" aria-label="Contact">
+    <div class="page">
     <h2 class="disp" aria-label="Send me a video you already posted. I'll cut a reel from it for free.">
       <span class="d" aria-hidden="true">
         <span class="ln" style="--i:0"><span class="in">Send me a video you already posted.</span></span>
@@ -211,14 +230,16 @@
       </span>
     </h2>
     <a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel">michaelpachecoediting@gmail.com</a>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p>PBM Productions, New York</p>
+<div class="page">
+  <p>PBM, New York</p>
   <p>Sample footage used under CC BY: "NYC Luxury Apartment Tour: Stunning 3 Bed, 3.5 Bath on 60th Street" by BPI | NYC Real Estate Agency; "EVERYTHING That Happened on my FIRST SOLO TRIP" by The Daily Ketchup Podcast; "Problems of an ONLY CHILD" by Shamik Chakrabarti.</p>
-</footer>
 </div>
+</footer>
 
 <script src="vendor/lenis.min.js"></script>
 <script>
