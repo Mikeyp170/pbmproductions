@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PBM | Mike Pacheco, video editor in New York</title>
-<meta name="description" content="Mike Pacheco turns podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos. New York, back in 24 to 48 hours.">
+<meta name="description" content="Mike Pacheco turns podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos. New York. Finished videos back within 48 hours.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PBM">
@@ -41,7 +41,7 @@
 
   /* reels: the room lights up with whatever is playing */
   .wall{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(64px,7vw,110px) clamp(18px,3vw,48px);max-width:1180px;margin:0 auto;padding-bottom:24px}
-  .reel{position:relative}
+  .reel{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
   .glow{position:absolute;left:-22%;top:-10%;width:144%;height:120%;z-index:0;filter:blur(56px) saturate(2.2) brightness(1.25);opacity:1;pointer-events:none;transition:opacity 1s var(--ease)}
   .reel .frame{position:relative;z-index:1;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;cursor:pointer;
     box-shadow:0 30px 80px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08)}
@@ -52,7 +52,7 @@
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 13px/1 var(--font);display:flex;align-items:center;gap:6px;cursor:pointer}
   .snd svg{width:16px;height:16px}
   .snd[aria-pressed="true"]{background:#fff;color:#000}
-  .cap{position:relative;z-index:1;margin-top:22px}
+  .cap{position:relative;z-index:1;margin-bottom:20px;align-self:end}
   .cap h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
   .cap p{color:var(--soft);font-size:15.5px;margin-top:4px;max-width:34ch}
   .hint{position:relative;z-index:2;text-align:center;color:var(--soft);font-size:15px;margin:0 0 28px}
@@ -113,7 +113,7 @@
 <main>
   <section class="hero page">
     <h1>Short videos people watch to the end.</h1>
-    <p class="intro">I'm Mike Pacheco, a video editor in New York. I edit talking-head videos: podcast clips, stand-up sets, listing tours and business owners speaking to camera, cut into short captioned videos and back in 24 to 48 hours.</p>
+    <p class="intro">I'm Mike Pacheco, a video editor in New York. I edit talking-head videos: podcast clips, stand-up sets, listing tours and business owners speaking to camera, cut into short captioned videos. Send your footage and get the finished videos back within 48 hours.</p>
   </section>
 
   <section class="page" aria-label="Sample edits">
@@ -121,57 +121,57 @@
     <div class="wall">
       <article class="reel" style="--i:0">
         <canvas class="glow" width="18" height="32" aria-hidden="true"></canvas>
+        <div class="cap"><h2>Food truck</h2><p>A food-truck owner's brisket tips cut to 42 seconds from 4K, with close-ups of the rub going on and his own numbers popping up as he says them.</p></div>
         <div class="frame" data-reel="Food truck">
           <video src="reels/food.mp4" poster="img/food.jpg" muted loop playsinline preload="metadata"></video>
           <button class="snd" type="button"></button>
           <div class="track" aria-hidden="true"><i></i></div>
         </div>
-        <div class="cap"><h2>Food truck</h2><p>A food-truck owner's brisket tips cut to 42 seconds from 4K, with close-ups of the rub going on and his own numbers popping up as he says them.</p></div>
       </article>
       <article class="reel" style="--i:1">
         <canvas class="glow" width="18" height="32" aria-hidden="true"></canvas>
+        <div class="cap"><h2>Salon owner</h2><p>A stylist on fitting a men's cut to head shape, with serif captions, a head-shape sketch that follows his words and a before shot on the reveal.</p></div>
         <div class="frame" data-reel="Salon owner">
           <video src="reels/salon.mp4" poster="img/salon.jpg" muted loop playsinline preload="metadata"></video>
           <button class="snd" type="button"></button>
           <div class="track" aria-hidden="true"><i></i></div>
         </div>
-        <div class="cap"><h2>Salon owner</h2><p>A stylist on fitting a men's cut to head shape, with serif captions, a head-shape sketch that follows his words and a before shot on the reveal.</p></div>
       </article>
       <article class="reel" style="--i:2">
         <canvas class="glow" width="18" height="32" aria-hidden="true"></canvas>
+        <div class="cap"><h2>Gym coach</h2><p>A coach on why he trains at 4 AM, recut from 4K with training-log captions, his alarm, the hours he gets with his daughter and the real clock on his wall.</p></div>
         <div class="frame" data-reel="Gym coach">
           <video src="reels/gym.mp4" poster="img/gym.jpg" muted loop playsinline preload="metadata"></video>
           <button class="snd" type="button"></button>
           <div class="track" aria-hidden="true"><i></i></div>
         </div>
-        <div class="cap"><h2>Gym coach</h2><p>A coach on why he trains at 4 AM, recut from 4K with training-log captions, his alarm, the hours he gets with his daughter and the real clock on his wall.</p></div>
       </article>
       <article class="reel" style="--i:3">
         <canvas class="glow" width="18" height="32" aria-hidden="true"></canvas>
+        <div class="cap"><h2>Listing tour</h2><p>A five-minute walkthrough cut to 36 seconds and styled like a property brochure: numbered rooms, a spec sheet at the end.</p></div>
         <div class="frame" data-reel="Listing tour">
           <video src="reels/listing-v2.mp4" poster="img/listing-v2.jpg" muted loop playsinline preload="metadata"></video>
           <button class="snd" type="button"></button>
           <div class="track" aria-hidden="true"><i></i></div>
         </div>
-        <div class="cap"><h2>Listing tour</h2><p>A five-minute walkthrough cut to 36 seconds and styled like a property brochure: numbered rooms, a spec sheet at the end.</p></div>
       </article>
       <article class="reel" style="--i:4">
         <canvas class="glow" width="18" height="32" aria-hidden="true"></canvas>
+        <div class="cap"><h2>Podcast clip</h2><p>The best story from a full episode, with each speaker in their own caption colour and the key words underlined as she says them.</p></div>
         <div class="frame" data-reel="Podcast clip">
           <video src="reels/podcast-v2.mp4" poster="img/podcast-v2.jpg" muted loop playsinline preload="metadata"></video>
           <button class="snd" type="button"></button>
           <div class="track" aria-hidden="true"><i></i></div>
         </div>
-        <div class="cap"><h2>Podcast clip</h2><p>The best story from a full episode, with each speaker in their own caption colour and the key words underlined as she says them.</p></div>
       </article>
       <article class="reel" style="--i:5">
         <canvas class="glow" width="18" height="32" aria-hidden="true"></canvas>
+        <div class="cap"><h2>Stand-up clip</h2><p>One bit from a live set, opened like a comedy special, with a meter that jumps with the room's real laughs.</p></div>
         <div class="frame" data-reel="Stand-up clip">
           <video src="reels/standup-v2.mp4" poster="img/standup-v2.jpg" muted loop playsinline preload="metadata"></video>
           <button class="snd" type="button"></button>
           <div class="track" aria-hidden="true"><i></i></div>
         </div>
-        <div class="cap"><h2>Stand-up clip</h2><p>One bit from a live set, opened like a comedy special, with a meter that jumps with the room's real laughs.</p></div>
       </article>
     </div>
   </section>
@@ -197,7 +197,7 @@
 </main>
 
 <footer><div class="page">
-  <p>PBM, 569 Lexington Ave, New York, NY. Back in 24 to 48 hours.</p>
+  <p>PBM, 569 Lexington Ave, New York, NY. Finished videos back within 48 hours of getting your footage.</p>
   <p>Sample footage used under CC BY: "NYC Luxury Apartment Tour: Stunning 3 Bed, 3.5 Bath on 60th Street" by BPI | NYC Real Estate Agency; "EVERYTHING That Happened on my FIRST SOLO TRIP" by The Daily Ketchup Podcast; "Problems of an ONLY CHILD" by Shamik Chakrabarti; "Brisket Seasoning SECRETS from a PRO Craft BBQ Food Truck Owner" by Pellets and Pits; "Mens Haircut Tutorial on my long time client John" by Free Salon Education; "4AM Workout Routine - CrossFit Coach Avery Caraway - Part 1" by CrossFit Full Sail.</p>
 </div></footer>
 
