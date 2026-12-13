@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000; --fg:#fff; --soft:rgba(255,255,255,.62); --rule:rgba(255,255,255,.14); --rec:#ff3b30;
+    --bg:#000; --fg:#fff; --soft:rgba(255,255,255,.88); --rule:rgba(255,255,255,.14); --rec:#ff3b30;
     --font:"Familjen Grotesk",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
     --ease:cubic-bezier(.22,1,.36,1);
   }
@@ -37,7 +37,7 @@
 
   .hero{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,4vw,64px);text-align:center}
   h1{font-weight:600;font-size:clamp(44px,6.4vw,100px);line-height:.98;letter-spacing:-.035em;max-width:14ch;margin:0 auto}
-  .intro{max-width:44ch;margin:clamp(24px,2.6vw,36px) auto 0;color:var(--soft);font-size:clamp(17px,1.4vw,20px)}
+  .intro{max-width:44ch;margin:clamp(24px,2.6vw,36px) auto 0;color:var(--soft);font-size:clamp(18px,1.5vw,21px);font-weight:500;text-shadow:0 1px 14px rgba(0,0,0,.7)}
 
   /* reels: the room lights up with whatever is playing */
   .wall{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(64px,7vw,110px) clamp(18px,3vw,48px);max-width:1180px;margin:0 auto;padding-bottom:24px}
@@ -54,14 +54,15 @@
   .snd[aria-pressed="true"]{background:#fff;color:#000}
   .cap{position:relative;z-index:1;margin-bottom:20px;align-self:end}
   .cap h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
-  .cap p{color:var(--soft);font-size:15.5px;margin-top:4px;max-width:34ch}
-  .hint{position:relative;z-index:2;text-align:center;color:var(--soft);font-size:15px;margin:0 0 28px}
+  .cap p{color:var(--soft);font-size:16.5px;font-weight:500;line-height:1.5;margin-top:6px;max-width:34ch}
+  .cap h2,.cap p,.hint{text-shadow:0 1px 12px rgba(0,0,0,.75)}
+  .hint{position:relative;z-index:2;text-align:center;color:var(--soft);font-size:15.5px;font-weight:500;margin:0 0 28px}
 
   .focus{padding-top:clamp(120px,14vw,200px);padding-bottom:clamp(96px,11vw,160px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
   .focus .say{font-size:clamp(28px,3vw,44px);line-height:1.15;font-weight:500;letter-spacing:-.025em;max-width:20ch}
   .focus dl{display:grid;grid-template-columns:1fr 1fr;gap:40px 36px;align-content:start}
   .focus dt{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
-  .focus dd{color:var(--soft);font-size:16px;max-width:30ch}
+  .focus dd{color:var(--soft);font-size:17px;font-weight:500;max-width:30ch}
 
   .offer{padding:clamp(96px,11vw,170px) 0;text-align:center;border-top:1px solid var(--rule)}
   .offer h2{font-weight:600;font-size:clamp(36px,5.2vw,78px);line-height:1.02;letter-spacing:-.035em;max-width:17ch;margin:0 auto}
