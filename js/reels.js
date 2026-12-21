@@ -1,4 +1,5 @@
-// Shared by the three mockups: reels autoplay muted in view, tap for sound (one at a time),
+// Shared by every page: reels autoplay muted in view, tap for sound (one at a time); where autoplay is
+// blocked a play badge shows and a tap starts the reel,
 // progress bar, and an optional per-frame hook (used by the glow mockup and the timeline).
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,6 +17,12 @@
     r.b.setAttribute('aria-label', (m ? 'Turn sound on, ' : 'Turn sound off, ') + r.name);
   }
   function toggle(r){
+    if (r.v.paused) {   // blocked autoplay (Instagram's in-app browser, low power mode): a tap starts it with sound
+      reels.forEach(o => { if (o !== r && !o.v.muted) { o.v.muted = true; label(o); o.f.classList.remove('loud'); } });
+      r.v.muted = false; r.f.classList.add('loud'); r.v.preload = 'auto';
+      r.v.play().catch(() => { r.v.muted = true; r.f.classList.remove('loud'); r.v.play().catch(()=>{}); label(r); });
+      label(r); return;
+    }
     const turnOn = r.v.muted;
     reels.forEach(o => { if (o !== r && !o.v.muted) { o.v.muted = true; label(o); o.f.classList.remove('loud'); } });
     r.v.muted = !turnOn;
@@ -23,7 +30,19 @@
     if (turnOn) { r.v.preload = 'auto'; r.v.play().catch(()=>{}); }
     label(r);
   }
+  // play badge: shows on any reel that is not playing, so a still frame never looks broken
+  const st = document.createElement('style');
+  st.textContent = '.pbm-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:2}'
+    + '.pbm-play svg{width:30px;height:30px;margin-left:4px;fill:#fff}'
+    + '.is-paused>.pbm-play{opacity:1;transition-delay:.6s}';
+  document.head.appendChild(st);
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg>';
   reels.forEach(r => {
+    const pb = document.createElement('span'); pb.className = 'pbm-play'; pb.innerHTML = PLAY; r.f.appendChild(pb);
+    r.f.classList.add('is-paused');
+    r.v.addEventListener('playing', () => r.f.classList.remove('is-paused'));
+    r.v.addEventListener('pause', () => r.f.classList.add('is-paused'));
+    r.v.addEventListener('ended', () => r.f.classList.add('is-paused'));
     label(r);
     if (r.b) r.b.addEventListener('click', e => { e.stopPropagation(); toggle(r); });
     r.f.addEventListener('click', () => toggle(r));
