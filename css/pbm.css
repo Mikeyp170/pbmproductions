@@ -54,7 +54,7 @@ header .page{max-width:none;padding-left:0;padding-right:0}
 .cta .dot,.glow,.track{display:none}
 /* the reels sit half on the sky, half on the white: the curve runs behind them */
 .shelf,main>section.page[aria-label^="Your reel"]{--drop:236px;max-width:none;position:relative;margin-top:-1px;padding-top:30px;padding-left:max(20px,calc(50% - 504px));padding-right:max(20px,calc(50% - 504px));
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf7f7' d='M0 70C110 10 240 6 350 52S560 112 690 66 940 4 1060 40s120 34 140 30V121H0Z'/%3E%3C/svg%3E") 0 var(--drop)/100% 91px no-repeat,linear-gradient(#136fab calc(var(--drop) + 89px),var(--bg) 0)}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf7f7' d='M0 70C110 10 240 6 350 52S560 112 690 66 940 4 1060 40s120 34 140 30V121H0Z'/%3E%3C/svg%3E") 0 var(--drop)/100% 91px no-repeat,linear-gradient(#136fab calc(var(--drop) + 89px),var(--bg) 0) no-repeat}
  
 /* home page */
 .home .hero{padding-top:14px}
