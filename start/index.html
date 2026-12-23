@@ -15,7 +15,7 @@
 <link rel="icon" href="../img/icon-sky.png">
 <link rel="apple-touch-icon" href="../img/icon-sky.png">
 <link rel="preload" href="../fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className = /[?&]plan=(starter|growth|pro)\b/.test(location.search) ? 'buy' : 'free'</script>
+<script>document.documentElement.className = /[?&]plan=(starter|growth|pro)/i.test(location.search) ? 'buy' : 'free'</script>
 <style>
 @font-face{font-family:"PBM Round";src:url(../fonts/google-sans-flex-latin.woff2) format('woff2');font-weight:400 800;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -114,10 +114,10 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 <p class="skip">Already got your free reel? <a href="#plans">Pick a plan</a></p></div>
 <div class="plan" id="plan" aria-live="polite">
 <div class="pl">
-<h2 class="pn" data-f="name"></h2>
-<p><span data-f="reels"></span> reels a month, about <span data-f="week"></span> a week</p></div>
-<p class="due"><b data-f="first"></b> today</p>
-<p class="bill"><span class="hol">That’s 25% off your first month. </span>Then <b data-f="price"></b> a month, starting <span data-f="bill"></span>.</p><a class="cta startBtn" href="#">Start my plan</a>
+<h2 class="pn" data-f="name">Growth</h2>
+<p><span data-f="reels">12</span> reels a month, about <span data-f="week">3</span> a week</p></div>
+<p class="due"><b data-f="first">$405</b> today</p>
+<p class="bill"><span class="hol">That’s 25% off your first month. </span>Then <b data-f="price">$540</b> a month, starting <span data-f="bill">next month</span>.</p><a class="cta startBtn" href="https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000?prefilled_promo_code=HOLIDAY25">Start my plan</a>
 <p class="safe">Your card is handled by Stripe and we never see the number. Cancel any time with 7 days’ notice, by text or on <a href="https://billing.stripe.com/p/login/dRm00j3JC0qyfXveLOgw000" target="_blank" rel="noopener">your plan page</a>.</p></div>
 </section><svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C110 10 240 6 350 52S560 112 690 66 940 4 1060 40s120 34 140 30V121H0Z"/></svg></div>
 <main>
@@ -158,7 +158,7 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 <div class="hol"><dt>Holiday deal</dt><dd>Start a plan by December 31 and your first month is 25% off. Regular price from month two.</dd></div></dl></section>
 <section class="close page if-buy">
 <h2>Questions first? Just ask.</h2>
-<p class="lede">Write back in the chat where we’ve been talking, or email <a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a>.</p><a class="cta startBtn" href="#">Start my plan</a></section>
+<p class="lede">Write back in the chat where we’ve been talking, or email <a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a>.</p><a class="cta startBtn" href="https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000?prefilled_promo_code=HOLIDAY25">Start my plan</a></section>
 <section class="close page if-free">
 <h2>Try one. Keep the reel either way.</h2>
 <p class="lede">Questions first? <a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a></p><a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel">Send my video</a></section>
@@ -224,7 +224,8 @@ if (document.documentElement.className === 'free') {
   });
 
   // links in messages: /start/?plan=starter, growth or pro. From the home page: ?pick=, same choice on the normal page
-  const q = new URLSearchParams(location.search), want = q.get('plan'), pick = q.get('pick');
+  // capitals or a stray dot after the name still count
+  const get = k => ((location.search.match(new RegExp('[?&]' + k + '=(starter|growth|pro)', 'i')) || [])[1] || '').toLowerCase(), want = get('plan'), pick = get('pick');
   select(PLANS[want] ? want : PLANS[pick] ? pick : 'growth', false, true);
   if (!PLANS[want] && PLANS[pick]) {
     const show = () => card.scrollIntoView({ behavior: 'instant', block: 'center' });

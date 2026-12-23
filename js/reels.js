@@ -77,3 +77,11 @@
     rvs.forEach(s => ro.observe(s));
   }
 })();
+// "Send my video" / "Email me": a phone with no email app does nothing on tap, so show the address
+document.querySelectorAll('a.cta[href^="mailto:"]').forEach(a => a.addEventListener('click', () => setTimeout(() => {
+  if (document.hidden || (a.nextElementSibling && a.nextElementSibling.className === 'nomail')) return;
+  const p = document.createElement('p'); p.className = 'nomail'; p.setAttribute('role', 'status');
+  p.style.cssText = 'margin-top:14px;font-size:16px;line-height:1.45;user-select:text;-webkit-user-select:text';
+  p.append('Email didn\u2019t open? Write to me at ', Object.assign(document.createElement('b'), { textContent: a.href.slice(7).split('?')[0] }));
+  a.after(p);
+}, 1200)));
