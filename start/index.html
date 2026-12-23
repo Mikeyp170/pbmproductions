@@ -11,9 +11,9 @@
 <meta property="og:title" content="Your first reel is free | PBM">
 <meta property="og:description" content="Send one video, get a finished reel back in 48 hours or less. No card.">
 <meta property="og:url" content="https://pbmedit.com/start/">
-<meta property="og:image" content="https://pbmedit.com/img/og.jpg?v=6">
-<link rel="icon" href="../img/favicon.png?v=4">
-<link rel="apple-touch-icon" href="../img/favicon.png?v=4">
+<meta property="og:image" content="https://pbmedit.com/img/og-sky.jpg">
+<link rel="icon" href="../img/icon-sky.png">
+<link rel="apple-touch-icon" href="../img/icon-sky.png">
 <link rel="preload" href="../fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = /[?&]plan=(starter|growth|pro)\b/.test(location.search) ? 'buy' : 'free'</script>
 <style>
@@ -223,9 +223,13 @@ if (document.documentElement.className === 'free') {
     });
   });
 
-  // links in messages: /start/?plan=starter, growth or pro
-  const want = new URLSearchParams(location.search).get('plan');
-  select(PLANS[want] ? want : 'growth', false, true);
+  // links in messages: /start/?plan=starter, growth or pro. From the home page: ?pick=, same choice on the normal page
+  const q = new URLSearchParams(location.search), want = q.get('plan'), pick = q.get('pick');
+  select(PLANS[want] ? want : PLANS[pick] ? pick : 'growth', false, true);
+  if (!PLANS[want] && PLANS[pick]) {
+    const show = () => card.scrollIntoView({ behavior: 'instant', block: 'center' });
+    show(); addEventListener('load', show, { once: true });
+  }
 })();
 </script>
 </body>
