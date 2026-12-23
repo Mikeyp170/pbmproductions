@@ -86,7 +86,7 @@ header .page{max-width:none;padding-left:0;padding-right:0}
 .end .cta{display:inline-flex}}
 
 /* one shop's reel */
-.one .hero.page{padding-top:10px;padding-bottom:0;text-align:center}
+.one .hero.page{padding-top:10px;padding-bottom:4px;margin-bottom:-4px;text-align:center}
 .one h1{font-size:clamp(36px,6vw,68px);max-width:16ch;margin:0 auto}
 .one .hero .intro{margin-left:auto;margin-right:auto}
 .one .wall{display:grid;grid-template-columns:minmax(0,350px);justify-content:center;gap:48px 36px;margin:0;padding:0;overflow:visible}
