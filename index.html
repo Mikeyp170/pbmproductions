@@ -25,12 +25,13 @@
 
 <main>
   <section class="hero page">
-    <h1>Short videos people watch to the end.</h1>
+    <h1><span style="--w:0">Short</span> <span style="--w:1">videos</span> <span style="--w:2">people</span> <span style="--w:3">watch</span> <span style="--w:4">to</span> <span style="--w:5">the</span> <span style="--w:6">end.</span></h1>
     <div class="bench">
       <div class="wide"><video id="raw" src="reels/web/banner-raw.mp4" poster="img/banner-raw.jpg" muted loop playsinline preload="metadata" aria-label="The raw wide shot of two podcast hosts at a table"></video><i class="crop" aria-hidden="true"></i></div>
       <div class="frame" data-reel="Podcast clip"><video id="cut" src="reels/web/banner-reel.mp4" poster="img/banner-reel.jpg" muted loop playsinline preload="metadata" aria-label="The same moment as a finished vertical reel with a title and captions"></video><button class="snd" type="button"></button></div>
       <p class="turn">You send the wide shot.<br>I send back the reel.</p>
     </div>
+    <div class="desk" aria-hidden="true"><div class="run" id="run"><div class="lap"><div class="film"><i style="--a:0;--d:4.32"></i><i style="--a:4.32;--d:6.48"></i><i style="--a:10.8;--d:1.36"></i></div><div class="says"><span style="--a:0;--d:1.28">So when I was at the Bund,</span><span style="--a:1.28;--d:1.68">which is like a very touristy area,</span><span style="--a:2.96;--d:1.28">I was just taking photos of myself.</span><span style="--a:4.24;--d:1.28">I was like, I don’t need other people to</span><span style="--a:5.52;--d:0.8">help me.</span><span style="--a:6.32;--d:1.88">But then like, I think like a few girls</span><span style="--a:8.2;--d:1.5">saw that I was like taking photos of myself.</span><span style="--a:9.7;--d:1.24">So they approached me to ask</span><span style="--a:10.94;--d:1.22">me to help to take for them.</span></div><svg class="wave" viewBox="0 0 1216 100" preserveAspectRatio="none"><path d="M4 33v35M12 14v72M20 18v63M28 11v79M36 26v48M44 25v51M52 20v61M60 17v66M68 36v28M76 21v58M84 34v32M92 26v48M100 24v52M108 31v38M116 18v65M124 29v42M132 30v39M140 26v48M148 23v53M156 20v60M164 40v19M172 34v32M180 32v36M188 32v36M196 35v30M204 27v46M212 22v56M220 41v17M228 18v64M236 24v53M244 31v39M252 41v18M260 34v31M268 33v34M276 34v32M284 37v26M292 37v27M300 35v31M308 21v58M316 18v63M324 24v53M332 33v35M340 28v43M348 35v30M356 32v36M364 33v35M372 42v16M380 32v36M388 37v27M396 34v33M404 45v11M412 35v31M420 33v33M428 45v11M436 41v19M444 39v22M452 39v21M460 41v18M468 39v22M476 32v36M484 32v36M492 43v15M500 41v18M508 40v21M516 43v14M524 40v20M532 45v10M540 42v16M548 40v20M556 43v14M564 38v23M572 38v24M580 45v10M588 34v33M596 33v34M604 35v30M612 42v15M620 45v10M628 44v12M636 44v13M644 42v16M652 4v92M660 10v80M668 33v34M676 22v56M684 20v60M692 26v47M700 26v47M708 29v42M716 32v37M724 30v41M732 20v61M740 31v39M748 41v18M756 39v21M764 24v53M772 38v25M780 45v11M788 41v19M796 25v49M804 30v41M812 33v33M820 12v76M828 19v61M836 39v21M844 26v48M852 27v47M860 27v47M868 35v30M876 40v21M884 36v28M892 41v18M900 39v22M908 38v24M916 36v28M924 41v17M932 43v14M940 40v20M948 40v19M956 39v22M964 43v15M972 40v20M980 39v21M988 39v22M996 39v21M1004 39v22M1012 44v11M1020 38v25M1028 38v23M1036 39v21M1044 28v43M1052 41v17M1060 36v27M1068 39v23M1076 43v14M1084 45v11M1092 28v44M1100 31v38M1108 22v57M1116 28v44M1124 12v76M1132 19v62M1140 39v22M1148 42v15M1156 19v63M1164 20v61M1172 31v37M1180 24v51M1188 23v54M1196 29v42M1204 11v78M1212 16v68"/></svg></div></div><b class="head"></b></div>
     <div class="ask">
       <a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel">Send my video</a>
       <p class="more">Or see <a href="#plans">plans and prices</a></p>
@@ -129,6 +130,16 @@
   const go = () => { raw.currentTime = cut.currentTime; raw.play().catch(() => {}); };
   cut.addEventListener('playing', go); cut.addEventListener('pause', () => raw.pause());
   cut.addEventListener('timeupdate', () => { const d = Math.abs(raw.currentTime - cut.currentTime); if (d > .18 && d < 11.5 && !raw.seeking) raw.currentTime = cut.currentTime; });
+  // banner timeline: slides under the playhead in time with the reel, and loops where the reel loops
+  const run = document.getElementById('run'), D = 12.16; let at = 0, was = 0;
+  for (let i = 0; i < 2; i++) run.append(run.firstElementChild.cloneNode(true));
+  (function slide(now) {
+    if (!cut.paused || at !== cut.currentTime) {
+      at = cut.paused ? cut.currentTime : at + Math.min(.1, (now - was) / 1000 || 0); const d = cut.currentTime - at; at += Math.abs(d) > .25 ? d : d * .06;
+      run.style.transform = `translateX(calc(50vw - var(--s)*${(D + at % D).toFixed(4)}))`;
+    }
+    was = now; requestAnimationFrame(slide);
+  })(0);
   // each skill plays its little demo once, when it comes into view
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .6 });
   document.querySelectorAll('.see').forEach(e => io.observe(e));
