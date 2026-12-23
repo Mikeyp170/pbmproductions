@@ -85,6 +85,50 @@ header .page{max-width:none;padding-left:0;padding-right:0}
 .plans .go{margin-top:22px}
 .end .cta{display:inline-flex}}
 
+/* home banner: the raw wide shot with the crop box on it, and the reel it became */
+.home .hero h1{max-width:11ch}
+.bench{position:relative;margin-top:18px;padding-bottom:62px}
+.wide{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:16/9;background:#222}
+.wide video{width:100%;height:100%;object-fit:cover;display:block}
+.crop{position:absolute;top:0;bottom:0;left:53.6%;width:31.6%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 999px rgba(20,39,58,.52)}
+.bench .frame{position:absolute;left:14px;bottom:0;width:36%;border-radius:20px;box-shadow:0 0 0 5px var(--top),0 18px 34px -14px rgba(20,39,58,.5)}
+.bench .snd{top:auto;bottom:8px;right:8px;width:34px;height:34px}.bench .pbm-play{transform:scale(.55)}
+.turn{position:absolute;left:calc(36% + 32px);right:0;bottom:4px;font-weight:600;font-size:clamp(13px,4.2vw,16px);line-height:1.3;text-wrap:balance}
+@media(max-width:360px){.turn{left:calc(36% + 26px)}}
+.home .hero .cta{margin-top:20px}.home .hero .more{margin-top:14px}.home .hero .intro{margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.crop{animation:crop 1.1s .5s cubic-bezier(.65,0,.2,1) backwards}@keyframes crop{from{left:0;width:100%;border-color:transparent}}
+.bench .frame{animation:deal .9s 1.3s cubic-bezier(.22,1,.36,1) backwards}@keyframes deal{from{opacity:0;transform:translate(60%,-12%)}}}
+
+/* the four skills, shown */
+.see{position:relative;aspect-ratio:3/2;border-radius:28px;overflow:hidden;background:var(--top);margin-bottom:16px}
+.see img{width:100%;height:100%;object-fit:cover;display:block}
+.hook img{position:absolute;left:27%;top:9%;width:46%;height:auto;border-radius:22px 22px 0 0}
+.words p{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;font-weight:800;font-size:clamp(22px,2.3vw,28px);line-height:1.15;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75);text-wrap:balance}
+.words span{opacity:.32;transition:opacity .16s calc(.25s + var(--w)*.24s)}.words.on span{opacity:1}
+.sound,.pace{display:grid;align-content:center;padding:0 9%}
+.sound svg{width:100%;overflow:visible;fill:var(--ink)}.hum{fill:#a9c6d8;transform-box:fill-box;transform-origin:center;transition:transform .9s .5s cubic-bezier(.22,1,.36,1),opacity .9s .5s}.on .hum{transform:scaleY(.06);opacity:0}
+.pace p{font-weight:600;font-size:17px}.pace b{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}.pace p+div{margin:14px 0}.pace p:last-child{text-align:left}
+.tl{display:flex;gap:2px;height:56px;width:100%;transition:width 1.1s .5s cubic-bezier(.65,0,.2,1)}.tl i{flex:1 1 0;min-width:0;border-radius:6px;background:var(--ink)}.tl .gone{background:#a9c6d8;transition:flex-grow 1.1s .5s cubic-bezier(.65,0,.2,1),opacity .6s .5s}
+.on .tl{width:74%}.on .tl .gone{flex-grow:0!important;opacity:0}
+/* plan cards: one little reel for each reel you get */
+.stack{grid-column:1/-1;order:2;display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:12px}.stack i{aspect-ratio:9/16;border-radius:3px;background:#a9c6d8}
+.plans .go{order:3}
+.trio{display:flex;gap:12px;margin-bottom:30px}.trio img{width:calc((100% - 24px)/3);aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block}
+@media(min-width:701px) and (max-width:1079px){.bench{width:560px;margin-left:auto;margin-right:auto;text-align:left}}
+@media(min-width:1080px){
+.home .hero.page{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);column-gap:56px;grid-template-rows:auto auto auto 1fr;text-align:left;padding-top:26px;padding-bottom:40px}
+.home .hero h1{grid-area:1/1;align-self:end;margin:0;font-size:clamp(56px,5.4vw,68px);max-width:none}
+.home .hero .intro{grid-area:2/1;margin:20px 0 0;max-width:38ch}.home .hero .ask{grid-area:3/1}.home .hero .cta{margin:26px 0 0;max-width:300px}
+.bench{grid-area:1/2/5/3;margin:6px max(-120px,calc(548px - 50vw)) 0 0;padding-bottom:104px;align-self:start}
+.wide{border-radius:32px}.crop{border-width:4px;border-radius:20px}.bench .frame{left:-28px;width:35%;border-radius:28px;box-shadow:0 0 0 7px var(--top),0 18px 30px -20px rgba(20,39,58,.6)}
+.bench .snd{bottom:12px;right:12px;width:38px;height:38px}.turn{left:calc(35% + 4px);bottom:34px;font-size:19px}
+}
+@media(min-width:860px){
+.focus{display:block}.focus>div{max-width:none}.focus dl{grid-template-columns:1fr 1fr;gap:48px 32px;margin-top:36px}
+.stack{order:0;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:20px;min-height:104px;align-content:start}
+.end>div>.page{position:relative}.end h2{max-width:14ch}.trio{position:absolute;right:clamp(20px,5vw,56px);bottom:0;width:390px;margin:0}
+}
+
 /* one shop's reel */
 .one .hero.page{padding-top:10px;padding-bottom:4px;margin-bottom:-4px;text-align:center}
 .one h1{font-size:clamp(36px,6vw,68px);max-width:16ch;margin:0 auto}
