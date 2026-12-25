@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>A reel for NYC Date Nite | PBM</title>
+<meta name="theme-color" content="#e6f1f8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A reel for NYC Date Nite">
+<meta property="og:description" content="Made from your videos by PBM. Free and yours to post.">
+<meta property="og:url" content="https://pbmedit.com/nycdatenite-londonbakery/">
+<meta property="og:image" content="https://pbmedit.com/nycdatenite-londonbakery/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon-calm.png">
+<link rel="apple-touch-icon" href="../img/icon-calm.png">
+<link rel="preload" href="../fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/pbm.css?v=2">
+</head>
+<body class="one">
+<header><div class="page">
+  <a class="logo" href="/" aria-label="PBM">PBM</a>
+  <a class="hmail" href="mailto:michaelpachecoediting@gmail.com"><span class="long">michaelpachecoediting@gmail.com</span><span class="short">Email me</span></a>
+</div></header>
+
+<main>
+  <section class="hero page">
+    <h1>A reel for NYC Date Nite.</h1>
+    <p class="intro">Made from your videos. Free and yours to post. Tap it for sound.</p>
+  </section>
+
+  <section class="page" aria-label="Your reel">
+    <div class="wall">
+      <article class="reel" style="--i:0">
+        <div class="frame" data-reel="NYC Date Nite">
+          <video src="https://mikeyp170.github.io/pbm-reels/nycdatenite-londonbakery/reel.mp4" poster="reel.jpg" muted loop playsinline preload="metadata"></video>
+          <button class="snd" type="button"></button>
+          <div class="track" aria-hidden="true"><i></i></div>
+        </div>
+        <a class="dl" href="https://mikeyp170.github.io/pbm-reels/nycdatenite-londonbakery/reel.mp4" download="NYC Date Nite reel.mp4">Download it</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div class="page">
+      <h2>I can make these for you every month.</h2>
+      <a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=My%20reel"><span class="dot" aria-hidden="true"></span>Email me</a>
+      <p class="addr">Or just reply to my DM. Mike, PBM</p>
+    </div>
+  </section>
+</main>
+
+<script src="../js/reels.js"></script>
+<script>
+  // first tap for sound starts the reel from the top
+  PBM.reels.forEach(r => r.v.addEventListener('volumechange', () => {
+    if (!r.v.muted && !r.heard) { r.heard = true; r.v.currentTime = 0; }
+  }));
+</script>
+</body>
+</html>
