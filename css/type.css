@@ -1,0 +1,30 @@
+/* Words, 2026-12-25 (Mike: "the words don't look like popping enough"). One move: headlines, prices and buttons in heavy, square-cut Archivo. Everything else stays quiet and gets darker. */
+@font-face{font-family:"PBM Head";src:url(../fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--ink:#0a1622;--cardink:#0a1622;--pop:#0a1622;--sel:#0a1622;--soft:#3a4b5b;--cardsoft:#3a4b5b;--loud:#ff7a1f;--head:"PBM Head","PBM Round",system-ui,sans-serif;--hw:850;--ht:-.038em}
+h1,h2,.logo,.cta,.plans .go,.dl,.choose .pr b,.choose .nm,.make dt,.quick dt,.stage p,.chips button,.deal{font-family:var(--head)}
+h1,main h2,.end h2{font-weight:850;line-height:.96;letter-spacing:-.038em}
+.logo{font-weight:900;letter-spacing:-.045em}
+.cta{font-weight:800;letter-spacing:-.018em}.plans .go,.dl{font-weight:750;letter-spacing:-.01em}
+.choose .pr b{font-weight:850;letter-spacing:-.045em}.choose .nm,.make dt,.quick dt{font-weight:800;letter-spacing:-.022em}
+.stage p{font-weight:800;letter-spacing:-.022em}
+.v2 h1{font-size:clamp(46px,13.2vw,60px);max-width:9.6ch}
+main h2{font-size:clamp(38px,5.6vw,68px)}.end h2{font-size:clamp(38px,5.8vw,72px)}
+.v2 .reel h2{font-weight:750;font-size:20px;line-height:1.15;letter-spacing:-.02em}
+.make dt,.quick dt,.choose .nm{font-size:23px;line-height:1.15}
+.v2 .intro{font-size:18.5px;margin-top:18px}.v2 .reel p,.make dd,.quick dd{color:var(--soft)}
+@media(min-width:760px){.v2 h1{font-size:clamp(52px,6.6vw,80px);max-width:none}.v2 .reel h2{font-size:clamp(14px,1.45vw,19px)}}
+@media(min-width:760px) and (max-width:1023px){.v2 .reel h2{font-size:15px}}
+@media(min-width:860px){.choose .pr b{font-size:46px}.choose .nm{font-size:25px}}
+@media(min-width:1000px){.v2 .hero>h1{font-size:clamp(56px,5.9vw,86px)}.v2 .hero>.say .intro{font-size:21px;margin-top:0}.make dt{font-size:26px}}
+/* headlines run a little narrow so they can be bigger and still hold three lines */
+h1,main h2,.end h2{font-stretch:84%;letter-spacing:-.03em;word-spacing:.05em}
+.v2 h1{font-size:clamp(50px,15.2vw,66px);max-width:none}.cta,.stage p,.make dt,.quick dt,.choose .nm{word-spacing:.05em}.v2 .reel h2{font-stretch:100%}
+@media(min-width:760px){.v2 h1{font-size:clamp(56px,7.4vw,84px)}}
+@media(min-width:860px){.end h2{max-width:min(13ch,calc(100% - 430px));font-size:clamp(40px,4.9vw,66px)}}
+@media(min-width:1000px){.v2 .hero>h1{font-size:clamp(62px,6vw,88px)}}
+/* straight section edges in place of the waves (Mike: "it looks too round") */
+.shelf,main>section.page[aria-label^="Your reel"]{background:linear-gradient(var(--top) calc(var(--drop) + 45px),var(--bg) 0) no-repeat}
+.end::before{display:none}.end>div{padding-top:clamp(56px,7vw,96px)}
+/* sign-up page */
+.due b,.terms dt,.fact,.pn{font-family:var(--head)}
+.due b{font-weight:850;font-stretch:84%;letter-spacing:-.035em}.terms dt,.fact{font-weight:800;letter-spacing:-.02em;word-spacing:.05em}

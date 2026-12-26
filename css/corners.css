@@ -1,0 +1,16 @@
+/* Corners, 2026-12-25 (Mike: "it shouldn't be too rounded", Apple's corners are "put together so it looks like it's round").
+   Small radii, and a corner that eases in along the edge instead of a quarter circle. Loads last.
+   Chrome and Edge draw it with corner-shape. Safari draws the same curve with clip-path. Older browsers get a small plain corner. */
+:root{--k:1}
+body{font-variation-settings:"ROND" 0}
+.cta,.dl{--c:13px}.plans .go{--c:11px}.chips button{--c:10px}
+.frame,.v2 .reel .frame,.one .frame{--c:15px}.choose .opt,.see{--c:16px}.trio img{--c:11px}
+.stage .wide{--c:13px}.stage .frame{--c:15px}.film i,.says span,.v2 .film i,.v2 .says span{--c:6px}
+@media(min-width:1000px){.stage .wide{--c:16px}.stage .frame{--c:19px}}
+.cta,.dl,.plans .go,.chips button,.frame,.v2 .reel .frame,.one .frame,.choose .opt,.see,.trio img,.stage .wide,.stage .frame,.film i,.says span,.v2 .film i,.v2 .says span{border-radius:calc(var(--c)*var(--k))}
+.stage .crop{border-radius:8px}.stack i{border-radius:2px}.tl i{border-radius:3px}.hook img{border-radius:12px 12px 0 0}.wave{stroke-linecap:butt}:focus-visible{border-radius:10px}
+@supports (corner-shape:squircle){:root{--k:1.65}
+.cta,.dl,.plans .go,.chips button,.frame,.choose .opt,.see,.trio img,.stage .wide,.stage .frame,.film i,.says span{corner-shape:squircle}}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)) and (not (corner-shape:squircle)){
+.cta:not(:focus-visible),.dl:not(:focus-visible),.plans .go,.chips button:not(:focus-visible),.wall .frame,.choose .opt:not([aria-checked=true],:focus-visible),.see,.trio img{--e:calc(var(--c)*1.65);--i:calc(var(--c)*.15);border-radius:0!important;
+clip-path:shape(from var(--e) 0,hline to calc(100% - var(--e)),curve to 100% var(--e) with calc(100% - var(--i)) 0/100% var(--i),vline to calc(100% - var(--e)),curve to calc(100% - var(--e)) 100% with 100% calc(100% - var(--i))/calc(100% - var(--i)) 100%,hline to var(--e),curve to 0 calc(100% - var(--e)) with var(--i) 100%/0 calc(100% - var(--i)),vline to var(--e),curve to var(--e) 0 with 0 var(--i)/var(--i) 0,close)}}

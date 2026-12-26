@@ -3,98 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PBM | Mike Pacheco, video editor in New York</title>
-<meta name="description" content="Mike Pacheco turns podcast episodes, stand-up sets, listing tours and small-business footage into short captioned videos. New York. Finished videos back within 48 hours.">
+<title>PBM | Short video editing in New York</title>
+<meta name="description" content="PBM is a small video editing team in New York. Send clips from your phone and get finished, captioned reels back within 48 hours. The first reel is free.">
 <meta name="theme-color" content="#e6f1f8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PBM">
-<meta property="og:description" content="Short captioned videos for podcasts, comedians, realtors and small businesses in New York.">
+<meta property="og:description" content="Short captioned videos for food spots, salons, gyms, realtors, podcasts and comedians.">
 <meta property="og:url" content="https://pbmedit.com/">
 <meta property="og:image" content="https://pbmedit.com/img/og-calm.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon-calm.png">
 <link rel="apple-touch-icon" href="img/icon-calm.png">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/pbm.css?v=3">
+<link rel="stylesheet" href="css/pbm-v2.css?v=1">
+<link rel="stylesheet" href="css/home-v2.css?v=4">
+<link rel="stylesheet" href="css/scatter.css?v=1">
+<link rel="stylesheet" href="css/corners.css?v=1">
+<link rel="stylesheet" href="css/type.css?v=1">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&window.WebGL2RenderingContext)document.documentElement.classList.add("pts")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "PBM", "url": "https://pbmedit.com/", "email": "michaelpachecoediting@gmail.com", "description": "A small video editing team in New York, run by Mike Pacheco. Finished, captioned reels back within 48 hours. The first reel is free.", "address": {"@type": "PostalAddress", "streetAddress": "569 Lexington Ave", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US"}, "makesOffer": [{"@type": "Offer", "name": "Starter, 8 reels a month", "price": "400", "priceCurrency": "USD", "url": "https://pbmedit.com/start/?pick=starter"}, {"@type": "Offer", "name": "Growth, 12 reels a month", "price": "540", "priceCurrency": "USD", "url": "https://pbmedit.com/start/?pick=growth"}, {"@type": "Offer", "name": "Pro, 20 reels a month", "price": "800", "priceCurrency": "USD", "url": "https://pbmedit.com/start/?pick=pro"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I send?", "acceptedAnswer": {"@type": "Answer", "text": "Clips from your phone or a video you already posted. No crew, no script. You film, I do the cutting, captions, sound and music."}}, {"@type": "Question", "name": "How fast do I get it back?", "acceptedAnswer": {"@type": "Answer", "text": "Within 48 hours of your clips landing. If a reel on your plan is late, your next one is free."}}, {"@type": "Question", "name": "Is the first reel really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One free reel per business, no card needed, and you keep it either way."}}, {"@type": "Question", "name": "Am I locked in?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plans are month to month. Cancel any time with 7 days’ notice before your next bill."}}]}]}</script>
 </head>
-<body class="home">
+<body class="v2">
 <header><div class="page">
   <a class="logo" href="/" aria-label="PBM">PBM</a>
-  <a class="hmail" href="mailto:michaelpachecoediting@gmail.com"><span class="long">michaelpachecoediting@gmail.com</span><span class="short">Email me</span></a>
+  <nav><a href="#plans">Plans</a><a href="mailto:michaelpachecoediting@gmail.com">Email us</a></nav>
 </div></header>
 
 <main>
   <section class="hero page">
-    <h1><span style="--w:0">Short</span> <span style="--w:1">videos</span> <span style="--w:2">people</span> <span style="--w:3">watch</span> <span style="--w:4">to</span> <span style="--w:5">the</span> <span style="--w:6">end.</span></h1>
-    <div class="bench">
-      <div class="wide"><video id="raw" src="reels/web/banner-raw.mp4" poster="img/banner-raw.jpg" muted loop playsinline preload="metadata" aria-label="The raw wide shot of two podcast hosts at a table"></video><i class="crop" aria-hidden="true"></i></div>
-      <div class="frame" data-reel="Podcast clip"><video id="cut" src="reels/web/banner-reel.mp4" poster="img/banner-reel.jpg" muted loop playsinline preload="metadata" aria-label="The same moment as a finished vertical reel with a title and captions"></video><button class="snd" type="button"></button></div>
-      <p class="turn">You send the wide shot.<br>I send back the reel.</p>
+    <h1>Short videos people watch to the end.</h1>
+    <div class="say">
+      <p class="intro">Send clips from your phone. Get finished, captioned reels back within 48 hours. The first one is free.</p>
+      <div class="ask" id="ask"><a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel&amp;body=Here%E2%80%99s%20a%20link%20to%20my%20video%3A%20">Send my video</a><p class="more"><a href="#plans">Plans from $400&nbsp;a&nbsp;month</a></p></div>
     </div>
-    <div class="desk" aria-hidden="true"><div class="run" id="run"><div class="lap"><div class="film"><i style="--a:0;--d:4.32"></i><i style="--a:4.32;--d:6.48"></i><i style="--a:10.8;--d:1.36"></i></div><div class="says"><span style="--a:0;--d:1.28">So when I was at the Bund,</span><span style="--a:1.28;--d:1.68">which is like a very touristy area,</span><span style="--a:2.96;--d:1.28">I was just taking photos of myself.</span><span style="--a:4.24;--d:1.28">I was like, I don’t need other people to</span><span style="--a:5.52;--d:0.8">help me.</span><span style="--a:6.32;--d:1.88">But then like, I think like a few girls</span><span style="--a:8.2;--d:1.5">saw that I was like taking photos of myself.</span><span style="--a:9.7;--d:1.24">So they approached me to ask</span><span style="--a:10.94;--d:1.22">me to help to take for them.</span></div><svg class="wave" viewBox="0 0 1216 100" preserveAspectRatio="none"><path d="M4 33v35M12 14v72M20 18v63M28 11v79M36 26v48M44 25v51M52 20v61M60 17v66M68 36v28M76 21v58M84 34v32M92 26v48M100 24v52M108 31v38M116 18v65M124 29v42M132 30v39M140 26v48M148 23v53M156 20v60M164 40v19M172 34v32M180 32v36M188 32v36M196 35v30M204 27v46M212 22v56M220 41v17M228 18v64M236 24v53M244 31v39M252 41v18M260 34v31M268 33v34M276 34v32M284 37v26M292 37v27M300 35v31M308 21v58M316 18v63M324 24v53M332 33v35M340 28v43M348 35v30M356 32v36M364 33v35M372 42v16M380 32v36M388 37v27M396 34v33M404 45v11M412 35v31M420 33v33M428 45v11M436 41v19M444 39v22M452 39v21M460 41v18M468 39v22M476 32v36M484 32v36M492 43v15M500 41v18M508 40v21M516 43v14M524 40v20M532 45v10M540 42v16M548 40v20M556 43v14M564 38v23M572 38v24M580 45v10M588 34v33M596 33v34M604 35v30M612 42v15M620 45v10M628 44v12M636 44v13M644 42v16M652 4v92M660 10v80M668 33v34M676 22v56M684 20v60M692 26v47M700 26v47M708 29v42M716 32v37M724 30v41M732 20v61M740 31v39M748 41v18M756 39v21M764 24v53M772 38v25M780 45v11M788 41v19M796 25v49M804 30v41M812 33v33M820 12v76M828 19v61M836 39v21M844 26v48M852 27v47M860 27v47M868 35v30M876 40v21M884 36v28M892 41v18M900 39v22M908 38v24M916 36v28M924 41v17M932 43v14M940 40v20M948 40v19M956 39v22M964 43v15M972 40v20M980 39v21M988 39v22M996 39v21M1004 39v22M1012 44v11M1020 38v25M1028 38v23M1036 39v21M1044 28v43M1052 41v17M1060 36v27M1068 39v23M1076 43v14M1084 45v11M1092 28v44M1100 31v38M1108 22v57M1116 28v44M1124 12v76M1132 19v62M1140 39v22M1148 42v15M1156 19v63M1164 20v61M1172 31v37M1180 24v51M1188 23v54M1196 29v42M1204 11v78M1212 16v68"/></svg></div></div><b class="head"></b></div>
-    <div class="ask">
-      <a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel">Send my video</a>
-      <p class="more">Or see <a href="#plans">plans and prices</a></p>
+    <div class="stage" id="stage">
+      <p class="send">You send the wide shot.</p>
+        <div class="wide"><video id="raw" src="reels/web/banner-raw.mp4" poster="img/banner-raw.jpg" muted loop playsinline preload="auto" aria-label="The raw wide shot of two podcast hosts at a table"></video><i class="crop" aria-hidden="true"></i></div>
+        <div class="frame" data-reel="Finished reel"><video id="cut" src="reels/web/banner-reel.mp4" poster="img/banner-reel.jpg" muted loop playsinline preload="auto" aria-label="The same moment as a finished vertical reel with a title and captions"></video><button class="snd" type="button"></button></div>
+      <div class="p back"><p style="position:static">We send back the reel.</p><button class="again" id="again" type="button">Play that again</button></div>
     </div>
-    <p class="intro">I’m Mike Pacheco, a video editor in New York. Send me your footage and get finished, captioned videos back within 48 hours. The first reel is free.</p>
   </section>
 
   <section class="shelf" aria-label="Sample edits">
+    <div class="chips" role="group" aria-label="Pick a kind of video"><button type="button" aria-current=true>Food truck</button><button type="button">Salon owner</button><button type="button">Gym coach</button><button type="button">Listing tour</button><button type="button">Podcast clip</button><button type="button">Stand-up clip</button></div>
     <div class="wall">
-      <article class="reel">
-        <div class="frame" data-reel="Food truck">
-          <video src="reels/web/food.mp4" poster="img/food.jpg" muted loop playsinline preload="metadata"></video>
-          <button class="snd" type="button"></button>
-        </div>
-        <h2>Food truck</h2><p>A food-truck owner’s brisket tips cut to 42 seconds from 4K, with close-ups of the rub going on and his own numbers popping up as he says them.</p>
+      <article class="reel on">
+        <div class="frame" data-reel="Food truck"><video src="reels/web/food.mp4" poster="img/food.jpg" muted loop playsinline preload="metadata"></video><button class="snd" type="button"></button></div>
+        <h2><button type="button" class="pick">Food truck</button></h2><p>A food-truck owner’s brisket tips cut to 42 seconds, with his own numbers popping up as he says them.</p>
       </article>
       <article class="reel">
-        <div class="frame" data-reel="Salon owner">
-          <video src="reels/web/salon.mp4" poster="img/salon.jpg" muted loop playsinline preload="metadata"></video>
-          <button class="snd" type="button"></button>
-        </div>
-        <h2>Salon owner</h2><p>A stylist on fitting a men’s cut to head shape, with serif captions, a head-shape sketch that follows his words and a before shot on the reveal.</p>
+        <div class="frame" data-reel="Salon owner"><video src="reels/web/salon.mp4" poster="img/salon.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button"></button></div>
+        <h2><button type="button" class="pick">Salon owner</button></h2><p>A stylist on fitting a cut to the head, with a sketch that follows his words and a before shot on the reveal.</p>
       </article>
       <article class="reel">
-        <div class="frame" data-reel="Gym coach">
-          <video src="reels/web/gym.mp4" poster="img/gym.jpg" muted loop playsinline preload="metadata"></video>
-          <button class="snd" type="button"></button>
-        </div>
-        <h2>Gym coach</h2><p>A coach on why he trains at 4 AM, recut from 4K with training-log captions, his alarm, the hours he gets with his daughter and the real clock on his wall.</p>
+        <div class="frame" data-reel="Gym coach"><video src="reels/web/gym.mp4" poster="img/gym.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button"></button></div>
+        <h2><button type="button" class="pick">Gym coach</button></h2><p>A coach on why he trains at 4 AM, with his alarm, his daughter and the real clock on his wall.</p>
       </article>
       <article class="reel">
-        <div class="frame" data-reel="Listing tour">
-          <video src="reels/web/listing-v3.mp4" poster="img/listing-v3.jpg" muted loop playsinline preload="metadata"></video>
-          <button class="snd" type="button"></button>
-        </div>
-        <h2>Listing tour</h2><p>A 12-minute home tour cut to 45 seconds. It opens through the ring sculpture by the pool, takes each room slowly and saves the Las Vegas view for last.</p>
+        <div class="frame" data-reel="Listing tour"><video src="reels/web/listing-v3.mp4" poster="img/listing-v3.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button"></button></div>
+        <h2><button type="button" class="pick">Listing tour</button></h2><p>A 12-minute home tour cut to 45 seconds. It saves the Las Vegas view for last.</p>
       </article>
       <article class="reel">
-        <div class="frame" data-reel="Podcast clip">
-          <video src="reels/web/podcast-v2.mp4" poster="img/podcast-v2.jpg" muted loop playsinline preload="metadata"></video>
-          <button class="snd" type="button"></button>
-        </div>
-        <h2>Podcast clip</h2><p>The best story from a full episode, with each speaker in their own caption colour and the key words underlined as she says them.</p>
+        <div class="frame" data-reel="Podcast clip"><video src="reels/web/podcast-v2.mp4" poster="img/podcast-v2.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button"></button></div>
+        <h2><button type="button" class="pick">Podcast clip</button></h2><p>The best story from a full episode, with each speaker in their own caption colour.</p>
       </article>
       <article class="reel">
-        <div class="frame" data-reel="Stand-up clip">
-          <video src="reels/web/standup-v2.mp4" poster="img/standup-v2.jpg" muted loop playsinline preload="metadata"></video>
-          <button class="snd" type="button"></button>
-        </div>
-        <h2>Stand-up clip</h2><p>One bit from a live set, opened like a comedy special, with a meter that jumps with the room’s real laughs.</p>
+        <div class="frame" data-reel="Stand-up clip"><video src="reels/web/standup-v2.mp4" poster="img/standup-v2.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button"></button></div>
+        <h2><button type="button" class="pick">Stand-up clip</button></h2><p>One bit from a live set, with a meter that jumps with the room’s real laughs.</p>
       </article>
     </div>
     <p class="hint">Six sample edits. Tap one for sound.</p>
   </section>
 
-  <section class="focus page" aria-label="What I focus on">
-    <div><h2>Talking-head videos are what I do.</h2><p class="lede">Hosts, comedians, agents and owners speaking to camera. I find the moment worth posting and cut everything around it.</p></div>
-    <dl>
-      <div><div class="see hook"><img src="img/look-hook.jpg" width="560" height="738" loading="lazy" alt="Opening shot of the gym coach in an ice bath with the line New dad. In the ice before sunrise."></div><dt>Hooks</dt><dd>The clip opens on the line that makes people stay, not on a slow lead-in.</dd></div>
-      <div><div class="see words"><img src="img/look-words.jpg" width="720" height="480" loading="lazy" alt="A comedian on stage saying Sitting is the new smoking"><p aria-hidden="true"><span style="--w:0">“Sitting</span> <span style="--w:1">is</span> <span style="--w:2">the</span> <span style="--w:3">new</span> <span style="--w:4">smoking.”</span></p></div><dt>Captions</dt><dd>Every word on screen, timed to the voice and sized for a phone.</dd></div>
-      <div><div class="see sound"><svg viewBox="0 0 356 120" aria-hidden="true"><rect class="hum" x="0" y="38" width="5" height="44" rx="2.5"/><rect class="hum" x="9" y="41" width="5" height="38" rx="2.5"/><rect class="hum" x="18" y="37" width="5" height="46" rx="2.5"/><rect class="hum" x="27" y="33" width="5" height="54" rx="2.5"/><rect class="hum" x="36" y="42" width="5" height="35" rx="2.5"/><rect class="hum" x="45" y="42" width="5" height="36" rx="2.5"/><rect class="hum" x="54" y="34" width="5" height="51" rx="2.5"/><rect class="hum" x="63" y="42" width="5" height="37" rx="2.5"/><rect class="hum" x="72" y="38" width="5" height="45" rx="2.5"/><rect class="hum" x="81" y="34" width="5" height="52" rx="2.5"/><rect class="hum" x="90" y="42" width="5" height="35" rx="2.5"/><rect class="hum" x="99" y="35" width="5" height="50" rx="2.5"/><rect class="hum" x="108" y="40" width="5" height="40" rx="2.5"/><rect class="hum" x="117" y="42" width="5" height="35" rx="2.5"/><rect class="hum" x="126" y="42" width="5" height="36" rx="2.5"/><rect class="hum" x="135" y="36" width="5" height="47" rx="2.5"/><rect class="hum" x="144" y="36" width="5" height="47" rx="2.5"/><rect class="hum" x="153" y="42" width="5" height="36" rx="2.5"/><rect class="hum" x="162" y="40" width="5" height="41" rx="2.5"/><rect class="hum" x="171" y="42" width="5" height="36" rx="2.5"/><rect class="hum" x="180" y="34" width="5" height="51" rx="2.5"/><rect class="hum" x="189" y="36" width="5" height="47" rx="2.5"/><rect class="hum" x="198" y="42" width="5" height="35" rx="2.5"/><rect class="hum" x="207" y="34" width="5" height="52" rx="2.5"/><rect class="hum" x="216" y="42" width="5" height="37" rx="2.5"/><rect class="hum" x="225" y="40" width="5" height="41" rx="2.5"/><rect class="hum" x="234" y="33" width="5" height="54" rx="2.5"/><rect class="hum" x="243" y="33" width="5" height="54" rx="2.5"/><rect class="hum" x="252" y="34" width="5" height="52" rx="2.5"/><rect class="hum" x="261" y="42" width="5" height="35" rx="2.5"/><rect class="hum" x="270" y="34" width="5" height="52" rx="2.5"/><rect class="hum" x="279" y="34" width="5" height="52" rx="2.5"/><rect class="hum" x="288" y="37" width="5" height="46" rx="2.5"/><rect class="hum" x="297" y="42" width="5" height="35" rx="2.5"/><rect class="hum" x="306" y="40" width="5" height="41" rx="2.5"/><rect class="hum" x="315" y="42" width="5" height="35" rx="2.5"/><rect class="hum" x="324" y="34" width="5" height="51" rx="2.5"/><rect class="hum" x="333" y="41" width="5" height="38" rx="2.5"/><rect class="hum" x="342" y="38" width="5" height="43" rx="2.5"/><rect class="hum" x="351" y="36" width="5" height="47" rx="2.5"/><rect x="0" y="10" width="5" height="101" rx="2.5"/><rect x="9" y="17" width="5" height="86" rx="2.5"/><rect x="18" y="22" width="5" height="76" rx="2.5"/><rect x="27" y="21" width="5" height="78" rx="2.5"/><rect x="36" y="24" width="5" height="73" rx="2.5"/><rect x="45" y="26" width="5" height="69" rx="2.5"/><rect x="54" y="31" width="5" height="57" rx="2.5"/><rect x="63" y="21" width="5" height="78" rx="2.5"/><rect x="72" y="30" width="5" height="59" rx="2.5"/><rect x="81" y="36" width="5" height="48" rx="2.5"/><rect x="90" y="54" width="5" height="12" rx="2.5"/><rect x="99" y="55" width="5" height="10" rx="2.5"/><rect x="108" y="35" width="5" height="50" rx="2.5"/><rect x="117" y="28" width="5" height="64" rx="2.5"/><rect x="126" y="22" width="5" height="77" rx="2.5"/><rect x="135" y="18" width="5" height="83" rx="2.5"/><rect x="144" y="37" width="5" height="47" rx="2.5"/><rect x="153" y="44" width="5" height="31" rx="2.5"/><rect x="162" y="54" width="5" height="12" rx="2.5"/><rect x="171" y="45" width="5" height="30" rx="2.5"/><rect x="180" y="37" width="5" height="47" rx="2.5"/><rect x="189" y="29" width="5" height="62" rx="2.5"/><rect x="198" y="8" width="5" height="104" rx="2.5"/><rect x="207" y="19" width="5" height="81" rx="2.5"/><rect x="216" y="28" width="5" height="64" rx="2.5"/><rect x="225" y="27" width="5" height="67" rx="2.5"/><rect x="234" y="34" width="5" height="52" rx="2.5"/><rect x="243" y="32" width="5" height="56" rx="2.5"/><rect x="252" y="16" width="5" height="87" rx="2.5"/><rect x="261" y="25" width="5" height="70" rx="2.5"/><rect x="270" y="42" width="5" height="35" rx="2.5"/><rect x="279" y="55" width="5" height="10" rx="2.5"/><rect x="288" y="55" width="5" height="10" rx="2.5"/><rect x="297" y="45" width="5" height="29" rx="2.5"/><rect x="306" y="34" width="5" height="52" rx="2.5"/><rect x="315" y="28" width="5" height="64" rx="2.5"/><rect x="324" y="24" width="5" height="73" rx="2.5"/><rect x="333" y="36" width="5" height="49" rx="2.5"/><rect x="342" y="15" width="5" height="90" rx="2.5"/><rect x="351" y="25" width="5" height="70" rx="2.5"/></svg></div><dt>Sound</dt><dd>Room noise and hum cleaned out, voices brought forward, levels even.</dd></div>
-      <div><div class="see pace"><p><b>68</b> seconds of talking</p><div class="tl" aria-hidden="true"><i style="flex-grow:5.84"></i><i class="gone" style="flex-grow:0.36"></i><i style="flex-grow:2.84"></i><i class="gone" style="flex-grow:4.00"></i><i style="flex-grow:4.32"></i><i class="gone" style="flex-grow:2.56"></i><i style="flex-grow:6.48"></i><i class="gone" style="flex-grow:0.56"></i><i style="flex-grow:1.36"></i><i class="gone" style="flex-grow:2.40"></i><i style="flex-grow:7.68"></i><i class="gone" style="flex-grow:0.24"></i><i style="flex-grow:0.92"></i><i class="gone" style="flex-grow:0.28"></i><i style="flex-grow:0.32"></i><i class="gone" style="flex-grow:0.72"></i><i style="flex-grow:0.40"></i><i class="gone" style="flex-grow:1.24"></i><i style="flex-grow:3.80"></i><i class="gone" style="flex-grow:0.48"></i><i style="flex-grow:1.00"></i><i class="gone" style="flex-grow:0.52"></i><i style="flex-grow:1.28"></i><i class="gone" style="flex-grow:0.56"></i><i style="flex-grow:0.92"></i><i class="gone" style="flex-grow:4.08"></i><i style="flex-grow:0.92"></i><i class="gone" style="flex-grow:1.72"></i><i style="flex-grow:6.16"></i><i class="gone" style="flex-grow:0.56"></i><i style="flex-grow:3.12"></i></div><p>cut to <b>47</b></p></div><dt>Pace</dt><dd>Dead air and repeats cut without chopping anyone’s timing.</dd></div>
-    </dl>
+  <section class="make" aria-label="What we do to your footage">
+    <div class="page">
+      <h2>What we do to your footage</h2>
+      <dl>
+        <div><dt>Hooks</dt><dd>It opens on the line that makes people stay.</dd></div>
+        <div><dt>Captions</dt><dd>Every word on screen, sized for a phone.</dd></div>
+        <div><dt>Sound</dt><dd>Hum cleaned out, voices brought forward.</dd></div>
+        <div><dt>Pace</dt><dd>Dead air cut, nobody’s timing chopped.</dd></div>
+      </dl>
+    </div>
+    <div class="desk" aria-hidden="true"><div class="run" id="run"><div class="lap"><div class="film"><i style="--a:0;--d:4.32"></i><i style="--a:4.32;--d:6.48"></i><i style="--a:10.8;--d:1.36"></i></div><div class="says"><span style="--a:0;--d:1.28">So when I was at the Bund,</span><span style="--a:1.28;--d:1.68">which is like a very touristy area,</span><span style="--a:2.96;--d:1.28">I was just taking photos of myself.</span><span style="--a:4.24;--d:1.28">I was like, I don’t need other people to</span><span style="--a:5.52;--d:0.8">help me.</span><span style="--a:6.32;--d:1.88">But then like, I think like a few girls</span><span style="--a:8.2;--d:1.5">saw that I was like taking photos of myself.</span><span style="--a:9.7;--d:1.24">So they approached me to ask</span><span style="--a:10.94;--d:1.22">me to help to take for them.</span></div><svg class="wave" viewBox="0 0 1216 100" preserveAspectRatio="none"><path d="M4 33v35M12 14v72M20 18v63M28 11v79M36 26v48M44 25v51M52 20v61M60 17v66M68 36v28M76 21v58M84 34v32M92 26v48M100 24v52M108 31v38M116 18v65M124 29v42M132 30v39M140 26v48M148 23v53M156 20v60M164 40v19M172 34v32M180 32v36M188 32v36M196 35v30M204 27v46M212 22v56M220 41v17M228 18v64M236 24v53M244 31v39M252 41v18M260 34v31M268 33v34M276 34v32M284 37v26M292 37v27M300 35v31M308 21v58M316 18v63M324 24v53M332 33v35M340 28v43M348 35v30M356 32v36M364 33v35M372 42v16M380 32v36M388 37v27M396 34v33M404 45v11M412 35v31M420 33v33M428 45v11M436 41v19M444 39v22M452 39v21M460 41v18M468 39v22M476 32v36M484 32v36M492 43v15M500 41v18M508 40v21M516 43v14M524 40v20M532 45v10M540 42v16M548 40v20M556 43v14M564 38v23M572 38v24M580 45v10M588 34v33M596 33v34M604 35v30M612 42v15M620 45v10M628 44v12M636 44v13M644 42v16M652 4v92M660 10v80M668 33v34M676 22v56M684 20v60M692 26v47M700 26v47M708 29v42M716 32v37M724 30v41M732 20v61M740 31v39M748 41v18M756 39v21M764 24v53M772 38v25M780 45v11M788 41v19M796 25v49M804 30v41M812 33v33M820 12v76M828 19v61M836 39v21M844 26v48M852 27v47M860 27v47M868 35v30M876 40v21M884 36v28M892 41v18M900 39v22M908 38v24M916 36v28M924 41v17M932 43v14M940 40v20M948 40v19M956 39v22M964 43v15M972 40v20M980 39v21M988 39v22M996 39v21M1004 39v22M1012 44v11M1020 38v25M1028 38v23M1036 39v21M1044 28v43M1052 41v17M1060 36v27M1068 39v23M1076 43v14M1084 45v11M1092 28v44M1100 31v38M1108 22v57M1116 28v44M1124 12v76M1132 19v62M1140 39v22M1148 42v15M1156 19v63M1164 20v61M1172 31v37M1180 24v51M1188 23v54M1196 29v42M1204 11v78M1212 16v68"/></svg></div></div><b class="head"></b></div>
   </section>
 
   <section class="plans page" id="plans">
@@ -107,43 +99,33 @@
       <a class="opt" href="/start/?pick=pro"><span class="nm">Pro</span><span class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="what">20 reels a month, about 5 a week</span><span class="pr"><b>$800</b> a month</span><span class="was hol">$600 your first month</span><span class="go">Pick Pro</span></a>
     </div>
   </section>
+  <section class="quick page">
+    <h2>Quick answers</h2>
+    <dl>
+      <div><dt>What do I send?</dt><dd>Clips from your phone or a video you already posted. No crew, no script. You film, we do the cutting, captions, sound and music.</dd></div>
+      <div><dt>How fast do I get it back?</dt><dd>Within 48 hours of your clips landing. If a reel on your plan is late, your next one is free.</dd></div>
+      <div><dt>Is the first reel really free?</dt><dd>Yes. One free reel per business, no card needed, and you keep it either way.</dd></div>
+      <div><dt>Am I locked in?</dt><dd>No. Plans are month to month. Cancel any time with 7 days’ notice before your next bill.</dd></div>
+    </dl>
+  </section>
 </main>
 
 <div class="end" id="free">
   <div><section class="page"><div class="trio" aria-hidden="true"><img src="img/gym.jpg" alt="" loading="lazy"><img src="img/food.jpg" alt="" loading="lazy"><img src="img/salon.jpg" alt="" loading="lazy"></div>
-    <h2>Send me a video you already posted. I’ll cut a reel from it for free.</h2>
-    <a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel">Send my video</a>
-    <p class="addr">michaelpachecoediting@gmail.com<br>569 Lexington Ave, New York, NY</p>
+    <h2>Send us a video you already posted. We’ll cut a reel from it for free.</h2>
+    <a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel&amp;body=Here%E2%80%99s%20a%20link%20to%20my%20video%3A%20">Send my video</a>
+    <p class="addr">Mike Pacheco, PBM<br>michaelpachecoediting@gmail.com<br>569 Lexington Ave, New York, NY</p>
   </section></div>
   <footer><div class="page">
     <p>PBM, 569 Lexington Ave, New York, NY. Finished videos back within 48 hours of getting your footage.</p>
     <p>Sample footage used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a>, edited by PBM: <a href="https://www.youtube.com/watch?v=Z0F3mkJBSDQ" target="_blank" rel="noopener">"Inside an $8M Henderson Mansion with Strip Views"</a> by Antonio Snow | Las Vegas Realtor; "NYC Luxury Apartment Tour: Stunning 3 Bed, 3.5 Bath on 60th Street" by BPI | NYC Real Estate Agency; "EVERYTHING That Happened on my FIRST SOLO TRIP" by The Daily Ketchup Podcast; "Problems of an ONLY CHILD" by Shamik Chakrabarti; "Brisket Seasoning SECRETS from a PRO Craft BBQ Food Truck Owner" by Pellets and Pits; "Mens Haircut Tutorial on my long time client John" by Free Salon Education; "4AM Workout Routine - CrossFit Coach Avery Caraway - Part 1" by CrossFit Full Sail.</p>
   </div></footer>
 </div>
+<div class="bar" id="bar" inert><a class="cta" href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel&amp;body=Here%E2%80%99s%20a%20link%20to%20my%20video%3A%20">Send my video</a></div>
 
 <script>if (new Date() > new Date(2026, 11, 31, 23, 59, 59)) document.querySelectorAll('.hol').forEach(e => e.remove())</script>
-<script src="js/reels.js"></script>
-<script>
-// banner: the raw shot follows the finished reel, so both show the same moment
-(() => {
-  const raw = document.getElementById('raw'), cut = document.getElementById('cut');
-  const go = () => { raw.currentTime = cut.currentTime; raw.play().catch(() => {}); };
-  cut.addEventListener('playing', go); cut.addEventListener('pause', () => raw.pause());
-  cut.addEventListener('timeupdate', () => { const d = Math.abs(raw.currentTime - cut.currentTime); if (d > .18 && d < 11.5 && !raw.seeking) raw.currentTime = cut.currentTime; });
-  // banner timeline: slides under the playhead in time with the reel, and loops where the reel loops
-  const run = document.getElementById('run'), D = 12.16; let at = 0, was = 0;
-  for (let i = 0; i < 2; i++) run.append(run.firstElementChild.cloneNode(true));
-  (function slide(now) {
-    if (!cut.paused || at !== cut.currentTime) {
-      at = cut.paused ? cut.currentTime : at + Math.min(.1, (now - was) / 1000 || 0); const d = cut.currentTime - at; at += Math.abs(d) > .25 ? d : d * .06;
-      run.style.transform = `translateX(calc(50vw - var(--s)*${(D + at % D).toFixed(4)}))`;
-    }
-    was = now; requestAnimationFrame(slide);
-  })(0);
-  // each skill plays its little demo once, when it comes into view
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .6 });
-  document.querySelectorAll('.see').forEach(e => io.observe(e));
-})();
-</script>
+<script src="js/home-v2.js?v=1"></script>
+<script src="js/reels-v2.js?v=1"></script>
+<script src="js/scatter.js?v=1"></script>
 </body>
 </html>

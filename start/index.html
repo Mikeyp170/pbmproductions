@@ -34,7 +34,7 @@ h1{font-size:clamp(42px,7vw,84px)}
 main h2{font-size:clamp(31px,4.4vw,52px)}
 .lede{margin-top:12px;max-width:46ch;color:var(--soft);text-wrap:pretty}
 main section{padding-top:clamp(72px,9vw,120px)}
-.cta{display:flex;align-items:center;justify-content:center;gap:.28em;min-height:60px;padding:0 32px;border-radius:999px;background:var(--pop);color:var(--popink);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.22,1,.36,1),filter .3s}
+.cta{display:flex;align-items:center;justify-content:center;gap:.28em;min-height:60px;padding:0 32px;border-radius:999px;background:var(--loud);color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.22,1,.36,1),filter .3s}
 .cta:hover{filter:brightness(1.07)}.cta:active{transform:scale(.97)}
 .due b{font-weight:var(--hw,700);font-size:clamp(64px,9vw,104px);letter-spacing:-.045em;line-height:.9;font-variant-numeric:tabular-nums}
 .due{font-size:19px;font-weight:600}
@@ -60,7 +60,7 @@ footer .page{padding-bottom:44px}footer p{max-width:110ch}footer p+p{margin-top:
 @media(min-width:860px){.choose{grid-template-columns:repeat(3,1fr);gap:20px}.choose .opt{grid-template-columns:1fr;padding:26px}.choose .opt>*{grid-column:1!important;grid-row:auto!important;text-align:left!important}.choose .pr{margin-top:14px}.choose .pr b{font-size:34px;letter-spacing:-.03em}
 .terms{display:grid;grid-template-columns:1fr 1.3fr;gap:64px}.terms dl{margin-top:6px}.close .cta{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-:root{--bg:#ffffff;--top:#e6f1f8;--ink:#14273a;--soft:#4f6375;--pop:#14273a;--popink:#fff;--card:#eef5fa;--cardink:#14273a;--cardsoft:#4f6375;--sel:#14273a;--dot:#136fab;--mine:#d3e6f2;--hw:700;--ht:-.03em;--font:"PBM Round",ui-rounded,system-ui,sans-serif}
+:root{--bg:#ffffff;--top:#e6f1f8;--ink:#14273a;--soft:#4f6375;--pop:#14273a;--popink:#fff;--loud:#ff8a3c;--card:#eef5fa;--cardink:#14273a;--cardsoft:#4f6375;--sel:#14273a;--dot:#136fab;--mine:#d3e6f2;--hw:700;--ht:-.03em;--font:"PBM Round",ui-rounded,system-ui,sans-serif}
 body{font-variation-settings:"ROND" 100}
 .sky{position:relative;background:var(--top);padding-bottom:112px;overflow:hidden}
 .wave{position:absolute;left:0;bottom:-2px;width:100%;height:90px;fill:var(--bg)}
@@ -100,7 +100,12 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 .free .sizes .plan>.cta{grid-column:2;grid-row:1/3;align-self:end}.free .sizes .plan>.safe{grid-column:2;grid-row:3;align-self:start}
 }
 @media(prefers-reduced-motion:no-preference){.buy .hero .plan{animation:rise .9s cubic-bezier(.22,1,.36,1)}@keyframes rise{from{transform:translateY(34px)}}}
+
+.free .hero .intro{color:var(--ink);font-weight:600;font-size:19px;line-height:1.4;letter-spacing:-.01em}
 </style>
+<link rel="stylesheet" href="../css/corners.css">
+<link rel="stylesheet" href="../css/type.css">
+<style>.plan{border-radius:calc(20px*var(--k))}.thread>*{border-radius:calc(14px*var(--k))}.thread .us{border-bottom-left-radius:5px}.thread .me{border-bottom-right-radius:5px}.thread img,.thread .frame{border-radius:calc(10px*var(--k))}@supports (corner-shape:squircle){.plan,.thread>*,.thread img{corner-shape:squircle}}</style>
 </head>
 <body>
 <div class="sky">
@@ -119,7 +124,7 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 <p class="due"><b data-f="first">$405</b> today</p>
 <p class="bill"><span class="hol">That’s 25% off your first month. </span>Then <b data-f="price">$540</b> a month, starting <span data-f="bill">next month</span>.</p><a class="cta startBtn" href="https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000?prefilled_promo_code=HOLIDAY25">Start my plan</a>
 <p class="safe">Your card is handled by Stripe and we never see the number. Cancel any time with 7 days’ notice, by text or on <a href="https://billing.stripe.com/p/login/dRm00j3JC0qyfXveLOgw000" target="_blank" rel="noopener">your plan page</a>.</p></div>
-</section><svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C110 10 240 6 350 52S560 112 690 66 940 4 1060 40s120 34 140 30V121H0Z"/></svg></div>
+</section><svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H1200V121H0Z"/></svg></div>
 <main>
 <section class="next page">
 <h2 class="if-buy">Then we just keep chatting</h2>

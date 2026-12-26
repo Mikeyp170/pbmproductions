@@ -1,0 +1,62 @@
+/* Home page, reels first. Loads after pbm.css. */
+.v2 header{box-shadow:0 1px 0 var(--top)}
+nav{display:flex;gap:22px}nav a{font-size:15px;font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.v2 .hero.page{padding-top:8px;padding-bottom:0}
+.v2 h1{font-size:clamp(40px,11vw,52px);max-width:11ch}
+.v2 .intro{margin-top:14px;max-width:34ch;color:var(--ink);font-weight:500;font-size:18px;line-height:1.4;text-wrap:pretty}
+.v2 .hero .cta{margin-top:20px}.v2 .more{margin-top:12px;font-size:16px}
+.v2 .shelf{--drop:300px;padding-top:26px}
+.v2 .reel h2{margin-top:14px;font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.v2 .reel p{margin-top:4px;font-size:16px;line-height:1.45;color:var(--soft)}
+.pick{border:0;background:none;padding:0;font-weight:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.chips button{border:0;border-radius:999px;min-height:44px;padding:0 17px;font-size:15px;font-weight:600;white-space:nowrap;background:#fff;color:var(--ink);cursor:pointer;transition:background-color .25s,color .25s}
+.chips button[aria-current]{background:var(--ink);color:#fff}
+
+/* phone: swipe through them, one at a time */
+@media(max-width:759px){
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:0 20px;scroll-padding:20px}.chips::-webkit-scrollbar{display:none}
+.v2 .wall{display:flex;gap:14px;margin:0 -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
+.v2 .wall .reel{flex:0 0 min(74%,320px);scroll-snap-align:start}
+.v2 .hero .ask{display:flex;align-items:center;gap:18px;margin-top:18px}.v2 .hero .cta{margin:0;padding:0 24px;min-height:54px;font-size:18px;white-space:nowrap}.v2 .hero .more{margin:0;line-height:1.3;font-size:15px}
+}
+/* wider: six slices, the picked one opens to a full reel */
+@media(min-width:760px){
+.v2 .hero.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,352px);gap:20px clamp(28px,5vw,72px);align-items:end;padding-top:18px;--w:620px;padding-left:max(clamp(20px,5vw,56px),calc(50% - var(--w)));padding-right:max(clamp(20px,5vw,56px),calc(50% - var(--w)))}
+.v2 header{padding-left:max(clamp(20px,5vw,56px),calc(50% - 620px));padding-right:max(clamp(20px,5vw,56px),calc(50% - 620px))}
+.v2 h1{font-size:clamp(42px,5vw,72px);max-width:none}
+.v2 .intro{margin:0;font-size:19px}.v2 .hero .ask{display:flex;align-items:center;gap:22px;margin-top:18px}.v2 .hero .cta{margin:0;min-width:210px}.v2 .hero .more{margin:0}
+.chips{display:none}
+.v2 .shelf{--h:clamp(430px,calc(100vh - 372px),620px);--drop:calc(var(--h)*.62);padding-top:32px;padding-left:max(clamp(20px,5vw,56px),calc(50% - 620px));padding-right:max(clamp(20px,5vw,56px),calc(50% - 620px))}
+.v2 .wall{position:relative;display:flex;gap:clamp(8px,1vw,14px);margin:0;padding-bottom:40px}
+.v2 .reel{flex:1 1 0;min-width:0;transition:flex .7s cubic-bezier(.22,1,.36,1)}
+.v2 .reel.on{flex:0 0 calc(var(--h)*9/16)}
+.v2 .reel .frame{aspect-ratio:auto;height:var(--h);border-radius:24px}
+.v2 .reel h2{font-size:clamp(14px,1.45vw,19px);white-space:nowrap}
+.v2 .reel p{position:absolute;left:0;bottom:0;width:100%;font-size:17px;opacity:0;visibility:hidden}
+.v2 .reel.on p{opacity:1;visibility:visible;transition:opacity .4s .25s}
+.v2 .reel:not(.on) .snd,.v2 .reel:not(.on) .pbm-play{display:none}
+.v2 .reel:not(.on) h2{color:var(--soft)}.v2 .reel:not(.on):hover h2{color:var(--ink)}
+.v2 .reel:not(.on) .frame::after{content:"";position:absolute;inset:0;background:rgba(20,39,58,.3);transition:opacity .3s}.v2 .reel:not(.on):hover .frame::after{opacity:0}
+.v2 .hint{display:none}
+}
+
+/* raw to reel, with the edit running under it */
+.make{overflow-x:clip}
+.v2 .bench{grid-area:auto;margin:30px 0 0;padding-bottom:56px}
+.make dl{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin-top:30px}
+.make dt{font-weight:700;font-size:19px;line-height:1.25}.make dd{margin-top:3px;color:var(--soft);font-size:16px;line-height:1.4;text-wrap:pretty}
+.v2 .desk{margin:36px 0 0}.v2 .film i,.v2 .says span{border-radius:9px}
+@media(min-width:760px){
+.make>.page{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);column-gap:clamp(32px,5vw,64px);align-items:center}
+.make h2{grid-column:1/-1;max-width:17ch}
+.v2 .bench{padding:0 0 60px 34px;margin-top:40px}.v2 .bench .frame{left:0;width:31%}
+.make dl{grid-template-columns:1fr;margin-top:0;gap:22px}
+.v2 .desk{margin-top:44px}
+}
+
+/* phone: the button stays in reach once the first one scrolls away */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -10px 24px -16px rgba(20,39,58,.35);transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .35s}
+.bar.up{transform:none;visibility:visible;transition-delay:0s}.bar .cta{min-height:54px;font-size:18px}
+@media(min-width:760px){.bar{display:none}}
+/* tablets: shorter strip so the slices stay wide enough for their names */
+@media(min-width:760px) and (max-width:1023px){.v2 .shelf{--h:clamp(380px,52vw,520px)}.v2 .wall{padding-bottom:66px}.v2 .reel h2{white-space:normal;font-size:15px;min-height:2.4em}}
