@@ -283,8 +283,22 @@
 
   /* ---- phone button ---- */
   const bar = $('#bar'); let askIn = true, endIn = false, shelfIn = false;
-  const setBar = () => { const up = !askIn && !endIn && !(swipe.matches && showIn) && !(shelfIn && !swipe.matches); bar.classList.toggle('up', up); bar.inert = !up; };
+  let back = false, lastY = scrollY;
+  const setBar = () => { const up = !askIn && !endIn && !(swipe.matches && (showIn || !back)) && !(shelfIn && !swipe.matches); bar.classList.toggle('up', up); bar.inert = !up; };
   upBar = setBar;
+  /* phone: the button stays out of the way while you read down, and comes when you scroll back up */
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) < 8) return; const b = y < lastY; lastY = y; if (b !== back) { back = b; setBar(); } }, { passive: true });
+
+  /* phone: each quick answer opens when you tap its question */
+  const qa = $('.quick dl');
+  qa.classList.add('fold');
+  $$('div', qa).forEach((d, i) => {
+    const dt = $('dt', d), dd = $('dd', d), b = document.createElement('button'); dd.id = 'qa' + i;
+    b.type = 'button'; b.textContent = dt.textContent; b.setAttribute('aria-controls', dd.id); dt.replaceChildren(b);
+    const set = on => { d.classList.toggle('open', on); if (swipe.matches) b.setAttribute('aria-expanded', on); else b.removeAttribute('aria-expanded'); };
+    b.addEventListener('click', () => { if (swipe.matches) set(!d.classList.contains('open')); });
+    swipe.addEventListener('change', () => set(false)); set(false);
+  });
   new IntersectionObserver(es => { askIn = es[0].isIntersecting; setBar(); }).observe($('#ask'));
   new IntersectionObserver(es => { shelfIn = es[0].isIntersecting; setBar(); }, { rootMargin: '0px 0px -75% 0px' }).observe($('#samples'));   /* computer: never cover the reels */
   new IntersectionObserver(es => { endIn = es[0].isIntersecting; setBar(); }).observe($('#free'));

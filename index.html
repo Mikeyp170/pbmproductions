@@ -16,7 +16,7 @@
 <link rel="icon" href="img/icon-calm.png">
 <link rel="apple-touch-icon" href="img/icon-calm.png">
 <link rel="preload" href="home/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home/css/mix.css?v=2">
+<link rel="stylesheet" href="home/css/mix.css?v=6">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce),(max-height:520px)").matches?"still":"live")</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "PBM", "url": "https://pbmedit.com/", "email": "michaelpachecoediting@gmail.com", "description": "A small video editing team in New York, run by Mike Pacheco. Finished, captioned reels back within 48 hours. The first reel is free.", "address": {"@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US"}, "makesOffer": [{"@type": "Offer", "name": "Starter, 8 reels a month", "price": "400", "priceCurrency": "USD", "url": "https://pbmedit.com/start/?pick=starter"}, {"@type": "Offer", "name": "Growth, 12 reels a month", "price": "540", "priceCurrency": "USD", "url": "https://pbmedit.com/start/?pick=growth"}, {"@type": "Offer", "name": "Pro, 20 reels a month", "price": "800", "priceCurrency": "USD", "url": "https://pbmedit.com/start/?pick=pro"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I send?", "acceptedAnswer": {"@type": "Answer", "text": "Clips from your phone or a video you already posted. No crew, no script. You film, we do the cutting, captions, sound and music."}}, {"@type": "Question", "name": "How fast do I get it back?", "acceptedAnswer": {"@type": "Answer", "text": "Within 48 hours of your clips landing. Clips sent after 6 PM New York time count from 9 AM the next day."}}, {"@type": "Question", "name": "What if I want something changed?", "acceptedAnswer": {"@type": "Answer", "text": "Tell us and we’ll fix it. Bigger captions, a different song, a new opening."}}, {"@type": "Question", "name": "Is the first reel really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One free reel per business, no card needed, and you keep it either way."}}, {"@type": "Question", "name": "I already have an editor.", "acceptedAnswer": {"@type": "Answer", "text": "Send us a clip they’ve cut and compare the two reels. Ours is free."}}, {"@type": "Question", "name": "Am I locked in?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plans renew each month until you cancel. Tell us at least 7 days before your next bill and you won’t be charged again."}}]}]}</script>
 </head>
@@ -24,7 +24,7 @@
 <div class="wall-light" aria-hidden="true"><canvas id="light"></canvas></div>
 <header class="top">
   <a class="logo" href="/" aria-label="PBM">PBM<i></i></a>
-  <nav><a href="#samples">Samples</a><a href="#plans">Plans</a><a href="#free">Contact</a></nav>
+  <nav><a href="#samples">Samples</a><a href="#plans">Plans</a><a class="wide-only" href="#free">Contact</a></nav>
 </header>
 
 <main>
@@ -109,8 +109,8 @@
   <section class="plans" id="plans">
     <div class="page">
       <h2>Want them every week?</h2>
-      <p class="lede">Same editing and the same 48 hours on all three. The only thing that changes is how many reels you get. If one is late, your next one is free.</p>
-      <p class="deal hol">Holiday deal: <b>25% off your first month</b> if you start a plan by December 31. Regular price after that.</p>
+      <p class="lede">Same editing on all three. Back in 48 hours, or your next one is free.</p>
+      <p class="deal hol">Holiday deal: <b>25% off your first month</b> if you start a plan by December 31.</p>
       <div class="choose">
         <a class="opt" data-light="card" href="/start/?pick=starter"><span class="nm">Starter</span><span class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="what">8 reels a month, about 2 a week</span><span class="pr"><b>$400</b> a month</span><span class="was hol">$300 your first month, then $400</span><span class="go">Pick Starter</span></a>
         <a class="opt" data-light="card" href="/start/?pick=growth"><span class="nm">Growth</span><span class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="what">12 reels a month, about 3 a week</span><span class="pr"><b>$540</b> a month</span><span class="was hol">$405 your first month, then $540</span><span class="go">Pick Growth</span></a>
@@ -166,7 +166,7 @@
 
 <script>if (new Date() > new Date(2026, 11, 31, 23, 59, 59)) document.querySelectorAll('.hol').forEach(e => e.remove())</script>
 <script src="home/js/light.js?v=1"></script>
-<script src="home/js/layers.js?v=2"></script>
+<script src="home/js/layers.js?v=6"></script>
 <script src="home/js/glow.js?v=2"></script>
 <script src="home/js/send.js?v=5"></script>
 </body>
