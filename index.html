@@ -142,15 +142,13 @@
       <p class="reply"><b>Came from our DM or email?</b> Just reply there with your clip. That’s the easiest way.</p>
       <form class="send-form" id="send" action="mailto:michaelpachecoediting@gmail.com" method="post" enctype="text/plain" novalidate>
         <label for="vlink">Link to your video</label>
-        <input id="vlink" name="Video" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="instagram.com/reel/…" aria-describedby="vlink-err vhelp">
-        <p class="err" id="vlink-err" role="alert"></p>
-        <label for="who">Your email or Instagram</label>
-        <input id="who" name="Contact" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="who-err">
-        <p class="err" id="who-err" role="alert"></p>
-        <input class="trap" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="cta" type="submit">Send it</button>
-        <p class="help" id="vhelp">Instagram, TikTok, YouTube, Drive and Dropbox links all work. One free reel per business.</p>
-        <p class="help"><b>Clip still on your phone?</b> Email it to us. <button type="button" class="cpy" data-copy>Copy our email</button></p>
+        <input id="vlink" name="Video" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="instagram.com/reel/…" aria-describedby="verr vhelp">
+        <p class="err" id="verr" role="alert"></p>
+        <label for="biz">Your business or page</label>
+        <input id="biz" name="Business" type="text" autocomplete="organization">
+        <button class="cta" type="submit">Open my email</button>
+        <p class="help" id="vhelp">It’s already written. You just press send. Instagram, TikTok, YouTube, Drive and Dropbox links all work. One free reel per business.</p>
+        <p class="help"><b>Clip still on your phone?</b> <a href="mailto:michaelpachecoediting@gmail.com?subject=Free%20reel&amp;body=Hi%20Mike%2C%20my%20video%20is%20attached.">Email it to us</a> and attach it there.</p>
         <div class="after" id="after" role="status"></div>
       </form>
       <p class="addr"><b>Mike Pacheco runs PBM</b> in New York and has been editing for 3 years.<br><a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a></p>
@@ -168,6 +166,6 @@
 <script src="home/js/light.js?v=1"></script>
 <script src="home/js/layers.js?v=2"></script>
 <script src="home/js/glow.js?v=2"></script>
-<script src="home/js/send.js?v=3"></script>
+<script src="home/js/send.js?v=4"></script>
 </body>
 </html>

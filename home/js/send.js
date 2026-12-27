@@ -1,7 +1,6 @@
-// The send box: sends the link straight to PBM's inbox, no email app needed. If the sender is down, people get the words to copy instead.
+// The send box: it writes the email for people, and always gives them another way if no email app opens.
 (() => {
-  const TO = 'michaelpachecoediting@gmail.com', POST = window.PBM_POST || 'https://formsubmit.co/ajax/' + TO;
-  const f = document.getElementById('send'), link = f.elements.Video, who = f.elements.Contact, btn = f.querySelector('.cta'), out = document.getElementById('after');
+  const TO = 'michaelpachecoediting@gmail.com', f = document.getElementById('send'), link = f.elements.Video, biz = f.elements.Business, out = document.getElementById('after'), err = document.getElementById('verr');
   const el = (n, p, ...kids) => { const e = Object.assign(document.createElement(n), p); e.append(...kids); return e; };
   const copy = async (b, text) => {
     const was = b.dataset.was = b.dataset.was || b.textContent; let ok = false;
@@ -13,33 +12,22 @@
     }
     b.textContent = 'Copied'; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = was; }, 1800);
   };
-  document.querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy(b, TO); });
-  const wrong = (i, say) => { const e = document.getElementById(i.id + '-err'); e.textContent = say; if (say) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return !say; };
-  [link, who].forEach(i => i.addEventListener('input', () => wrong(i, '')));
-  let busy = false;
-  f.addEventListener('submit', async e => {
-    e.preventDefault(); if (busy) return; out.replaceChildren();
-    const v = link.value.trim(), w = who.value.trim();
-    const a = wrong(link, v ? '' : 'Paste a link to your video.'), b = wrong(who, w ? '' : 'Tell us where to send your reel.');
-    if (!a || !b) { (a ? who : link).focus(); return; }
-    busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…';
-    let ok = false; const stop = new AbortController(), late = setTimeout(() => stop.abort(), 45000);
-    try {
-      const r = await fetch(POST, { method: 'POST', signal: stop.signal, headers: { Accept: 'application/json' },   // a plain form post: one trip, no permission check first
-        body: new URLSearchParams({ _subject: 'Free reel: ' + w.slice(0, 80), Video: v, 'Send it to': w, _template: 'box', _honey: f.elements._honey.value }) });
-      const j = await r.json(); ok = r.ok && String(j.success) === 'true';
-    } catch (x) {}
-    clearTimeout(late); busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Send it';
-    if (ok) {
-      const done = el('div', { className: 'done', tabIndex: -1 }, el('h3', { textContent: 'Got it.' }), el('p', { textContent: 'Your free reel goes to ' + w + '.' }));
-      done.setAttribute('role', 'status'); f.replaceWith(done); done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' }); return;
+  f.addEventListener('submit', e => {
+    e.preventDefault(); const v = link.value.trim(); out.replaceChildren(); err.replaceChildren();
+    if (!v) {
+      link.setAttribute('aria-invalid', 'true'); link.focus();
+      err.append('Paste a link here first. No link? ', el('a', { href: 'mailto:' + TO + '?subject=Free%20reel', textContent: 'Email us the clip' }), '.'); return;
     }
-    const text = 'Hi Mike, here’s my video: ' + v + '\nSend it to: ' + w;
-    const b1 = el('button', { type: 'button', textContent: 'Copy my message' }), b2 = el('button', { type: 'button', textContent: 'Copy our email' });
+    link.removeAttribute('aria-invalid');
+    const text = 'Hi Mike, here\u2019s my video: ' + v + (biz.value.trim() ? '\nMy business: ' + biz.value.trim() : '');
+    const q = 'subject=' + encodeURIComponent('Free reel') + '&body=' + encodeURIComponent(text);
+    const b1 = el('button', { type: 'button', textContent: 'Copy the message' }), b2 = el('button', { type: 'button', textContent: 'Copy the address' });
     b1.onclick = () => copy(b1, text); b2.onclick = () => copy(b2, TO);
-    out.append(el('p', {}, el('b', { textContent: 'That didn’t send.' }), ' Try again, or send it yourself:'), el('div', { className: 'ways' }, b1, b2,
-      el('a', { href: 'https://mail.google.com/mail/?view=cm&to=' + TO + '&su=' + encodeURIComponent('Free reel') + '&body=' + encodeURIComponent(text), target: '_blank', rel: 'noopener', textContent: 'Open Gmail' })));
+    out.append(el('p', {}, el('b', { textContent: 'One more step: press send in your email.' })), el('p', { textContent: 'No email opened? Copy both of these into any email, or use Gmail.' }),
+      el('div', { className: 'ways' }, b1, b2, el('a', { href: 'https://mail.google.com/mail/?view=cm&to=' + TO + '&su=' + encodeURIComponent('Free reel') + '&body=' + encodeURIComponent(text), target: '_blank', rel: 'noopener', textContent: 'Open Gmail' })));
+    location.href = 'mailto:' + TO + '?' + q;
   });
+  link.addEventListener('input', () => { link.removeAttribute('aria-invalid'); err.replaceChildren(); });
   // on a computer, any Send button also puts the cursor in the box
   if (matchMedia('(hover:hover) and (min-width:900px)').matches) document.querySelectorAll('a.cta[href="#free"]').forEach(a => a.addEventListener('click', () => setTimeout(() => link.focus({ preventScroll: true }), 80)));
 })();
