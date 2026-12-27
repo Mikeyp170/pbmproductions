@@ -8,6 +8,7 @@
   const flat = $('#flat'), flatc = $('#flatc'), fctx = flatc.getContext('2d'), flatCrop = $('.crop', flat);
   const rows = $$('.row', notes), ticks = $$('.ticks i', notes);
   const DUR = 14.2917;
+  const phone = matchMedia('(max-width:899px)');   /* phones and small tablets: one upright reel, nothing pinned, one video */
 
   /* ---- sound: one loud at a time ---- */
   const vids = $$('.frame video');
@@ -66,7 +67,7 @@
     /* reduced motion: the finished reel stands still until it is tapped */
     cut.removeAttribute('autoplay'); cut.pause();
     scene.classList.add('layers-off');
-    stage.style.setProperty('--w', 'min(62vw,300px)');
+    if (!phone.matches) stage.style.setProperty('--w', 'min(62vw,300px)');
   }
 
   /* ---- poses ---- */
@@ -162,31 +163,62 @@
   }
 
   /* ---- running ---- */
-  let showIn = true, tick = 0;
+  let showIn = true, tick = 0, upBar = null;
   function loop() {
     tick = 0;
     if (!showIn) return;
+    if (phone.matches) return;
     if (!still) draw();
     if (layersOn) clock();
     tick = requestAnimationFrame(loop);
   }
-  const kick = () => { if (!tick && showIn) tick = requestAnimationFrame(loop); };
+  const kick = () => { if (!tick && showIn && !phone.matches) tick = requestAnimationFrame(loop); };
   if (!still) {
     addEventListener('resize', () => { M = null; P = -1; kick(); });
     addEventListener('load', () => { M = null; P = -1; kick(); });
     document.fonts && document.fonts.ready.then(() => { M = null; P = -1; kick(); });
-    measure(); draw();
+    if (!phone.matches) { measure(); draw(); }
+    phone.addEventListener('change', () => {       /* a tablet was turned: start clean */
+      raw.pause(); [stage, scene, flat, ...Object.values(L)].forEach(e => e.removeAttribute('style')); L.fin.inert = false; layersOn = null; activeK = ''; M = null; P = -1; kick();
+    });
   }
   new IntersectionObserver(es => {
     showIn = es[0].isIntersecting;
-    scene.style.willChange = showIn && !still ? 'transform' : '';
+    scene.style.willChange = showIn && !still && !phone.matches ? 'transform' : '';
     if (showIn) { go(cut); if (layersOn && !cut.held) raw.play().catch(() => {}); kick(); }
     else { cut.pause(); raw.pause(); if (!cut.muted) loud(null); }
+    if (typeof upBar === 'function') upBar();
   }, { rootMargin: '-40px 0px' }).observe(show);
 
   cut.addEventListener('pause', () => raw.pause());
   cut.addEventListener('play', () => { if (layersOn && showIn) raw.play().catch(() => {}); });
   $('#again').addEventListener('click', () => { cut.held = false; cut.asked = true; cut.currentTime = 0; go(cut); });
+
+  /* computer: click a line to jump to it */
+  rows.forEach(r => { const b = $('dt button', r), s = STEPS.find(s => s[0] === r.dataset.k); if (b) b.addEventListener('click', () => {
+    if (!M) measure(); const k = Math.min(.6, innerHeight * .62 / M.len), p = (s[1] + s[2]) / 2;
+    if (!still) scrollTo({ top: M.start + (k + (p - .07) / .93 * (1 - k)) * M.len, behavior: 'smooth' });
+  }); });
+
+  /* ---- phone: tap Hook, Captions, Sound or Pace and the reel shows you ---- */
+  const tabs = $$('#how button'), says = $('#says'), fr = $('#fin .frame'), beats = $$('#beats b');
+  const TELL = { hook: 'A title that says why to watch.', cap: 'Big words, readable on mute.', sound: 'Hum out, voices up.', pace: '12 minutes cut to 45 seconds.' };
+  const WHEN = { hook: [[0, 2.3]], cap: [[5.4, 8.2], [9.9, 14.2]] }, CUTS = [0, 3.2917, 5.125, 8.3333, 11.4167, DUR];
+  let shown = '';
+  const paintTab = () => {
+    if (!shown) return; const t = cut.currentTime % DUR;
+    if (WHEN[shown]) fr.classList.toggle('lit', WHEN[shown].some(w => t >= w[0] && t <= w[1]));
+    if (shown === 'pace') beats.forEach((b, i) => { b.style.transform = 'scaleX(' + cl((t - CUTS[i]) / (CUTS[i + 1] - CUTS[i])).toFixed(3) + ')'; });
+  };
+  cut.addEventListener('timeupdate', paintTab); cut.addEventListener('seeked', paintTab);
+  tabs.forEach(b => b.addEventListener('click', () => {
+    const k = shown === b.dataset.k ? '' : b.dataset.k; shown = k;         /* tap it again to clear it */
+    tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.k === k)); says.textContent = TELL[k] || 'Tap one to see what we add.';
+    fr.classList.remove('lit'); fr.dataset.show = k; if (!k) return;
+    cut.held = false; cut.asked = true; if (WHEN[k]) cut.currentTime = WHEN[k][0][0] + .05; go(cut);
+    if (k === 'sound') loud(cut);
+    paintTab();
+  }));
 
   /* ---- sample reels ---- */
   const wall = $('#wall'), reels = $$('.reel', wall), chips = $$('.chips button');
@@ -251,7 +283,8 @@
 
   /* ---- phone button ---- */
   const bar = $('#bar'); let askIn = true, endIn = false, shelfIn = false;
-  const setBar = () => { const up = !askIn && !endIn && !(shelfIn && !swipe.matches); bar.classList.toggle('up', up); bar.inert = !up; };
+  const setBar = () => { const up = !askIn && !endIn && !(swipe.matches && showIn) && !(shelfIn && !swipe.matches); bar.classList.toggle('up', up); bar.inert = !up; };
+  upBar = setBar;
   new IntersectionObserver(es => { askIn = es[0].isIntersecting; setBar(); }).observe($('#ask'));
   new IntersectionObserver(es => { shelfIn = es[0].isIntersecting; setBar(); }, { rootMargin: '0px 0px -75% 0px' }).observe($('#samples'));   /* computer: never cover the reels */
   new IntersectionObserver(es => { endIn = es[0].isIntersecting; setBar(); }).observe($('#free'));

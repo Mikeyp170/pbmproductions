@@ -1,6 +1,7 @@
 // The light from version A: each reel lights the wall behind the page with its own moving colours.
 (() => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  const phone = matchMedia('(max-width:899px)');   // phones: a smaller light, repainted about 8 times a second and never in the middle of a swipe
   const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const shelf = $('.shelf'), show = $('#show');
 
@@ -62,7 +63,7 @@
   };
   const size = () => {
     if (!gl) return; W = root.clientWidth; H = Math.min(Math.ceil(innerHeight * 1.6), document.body.offsetHeight);
-    scale = Math.max(1, Math.sqrt(W * H / 2.4e6)); cv.width = Math.round(W / scale); cv.height = Math.round(H / scale);
+    scale = Math.max(1, Math.sqrt(W * H / (phone.matches ? 1.6e5 : 2.4e6))); cv.width = Math.round(W / scale); cv.height = Math.round(H / scale);
     cv.style.height = H + 'px'; gl.viewport(0, 0, cv.width, cv.height); top = -1; quick = 2;
   };
   const P = new Float32Array(MAX * 3), C = new Float32Array(MAX * 3);
@@ -92,7 +93,8 @@
   size();
 
   /* ---------- one clock ---------- */
-  let last = 0, drawn = 0, was = -1;
+  let last = 0, drawn = 0, was = -1, moving = -1e9;
+  addEventListener('scroll', () => { moving = performance.now(); }, { passive: true });
   const tick = t => {
     requestAnimationFrame(tick);
     const dt = Math.min(.1, (t - last) / 1000); last = t;
@@ -103,10 +105,10 @@
       if (!l.fix && l.gain > .01 && !l.v.paused) { const c = read(l.kind, l.v.currentTime); for (let i = 0; i < 8; i++) for (let q = 0; q < 3; q++) l.col[i][q] += (c[i][q] - l.col[i][q]) * m; moved = 1; }
     }
     // the top reel is pinned and turns while you scroll, so its light has to follow it every frame
-    const pinned = scrollY !== was && show.getBoundingClientRect().bottom > 0; was = scrollY;
-    const far = Math.abs(scrollY - seen) > innerHeight * .12;
-    if (pinned || far || quick > 0 || (moved > .002 && t - drawn > 45)) { drawn = t; quick--; draw(); }
+    const ph = phone.matches, pinned = !ph && scrollY !== was && show.getBoundingClientRect().bottom > 0; was = scrollY;
+    const far = Math.abs(scrollY - seen) > innerHeight * (ph ? .2 : .12);
+    if (pinned || far || quick > 0 || (moved > .002 && t - drawn > (ph ? 120 : 45) && !(ph && t - moving < 160))) { drawn = t; quick--; draw(); }
   };
   requestAnimationFrame(tick);
-  $('#wall').addEventListener('scroll', () => { quick = 6; }, { passive: true });
+  $('#wall').addEventListener('scroll', () => { quick = phone.matches ? 1 : 6; }, { passive: true });
 })();
