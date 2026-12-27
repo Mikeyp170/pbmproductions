@@ -23,10 +23,10 @@
     const a = wrong(link, v ? '' : 'Paste a link to your video.'), b = wrong(who, w ? '' : 'Tell us where to send your reel.');
     if (!a || !b) { (a ? who : link).focus(); return; }
     busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…';
-    let ok = false; const stop = new AbortController(), late = setTimeout(() => stop.abort(), 15000);
+    let ok = false; const stop = new AbortController(), late = setTimeout(() => stop.abort(), 45000);
     try {
-      const r = await fetch(POST, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: 'Free reel: ' + w.slice(0, 80), Video: v, 'Send it to': w, _template: 'box', _honey: f.elements._honey.value }) });
+      const r = await fetch(POST, { method: 'POST', signal: stop.signal, headers: { Accept: 'application/json' },   // a plain form post: one trip, no permission check first
+        body: new URLSearchParams({ _subject: 'Free reel: ' + w.slice(0, 80), Video: v, 'Send it to': w, _template: 'box', _honey: f.elements._honey.value }) });
       const j = await r.json(); ok = r.ok && String(j.success) === 'true';
     } catch (x) {}
     clearTimeout(late); busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Send it';
