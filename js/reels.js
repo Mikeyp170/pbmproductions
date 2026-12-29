@@ -239,3 +239,13 @@ document.querySelectorAll('a.cta[href^="mailto:"]').forEach(a => a.addEventListe
     });
   });
 })();
+
+// Cloudflare Web Analytics beacon for every reel page that loads reels.js (avoids duplicate load)
+(function(){
+  if (document.querySelector('script[src*="cloudflareinsights.com/beacon.min.js"]')) return;
+  const s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "0ca1bf934b574da8b30ba94840935f16"}');
+  document.body.appendChild(s);
+})();
