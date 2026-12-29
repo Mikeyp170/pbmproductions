@@ -141,7 +141,7 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 <h2 class="if-buy">Want a different size?</h2>
 <h2 class="if-free">Want them every week?</h2>
 <p class="lede">Same editing, same 48 hours. The only thing that changes is how many reels you get.</p>
-<p class="lede if-free hol">Holiday deal: 25% off your first month when you start a plan by December 31.</p>
+<p class="lede if-free hol">Holiday deal: 25% off your first month when you start a plan by January 5.</p>
 <div class="choose" role="radiogroup" aria-label="Plans"><button class="opt" type="button" role="radio" aria-checked="false" data-plan="starter" data-jump><span class="nm">Starter</span><span class="what">8 reels a month, about 2 a week</span><span class="pr"><b>$400</b> a month</span><span class="was hol">$300 your first month</span></button><button class="opt" type="button" role="radio" aria-checked="false" data-plan="growth" data-jump><span class="nm">Growth</span><span class="what">12 reels a month, about 3 a week</span><span class="pr"><b>$540</b> a month</span><span class="was hol">$405 your first month</span></button><button class="opt" type="button" role="radio" aria-checked="false" data-plan="pro" data-jump><span class="nm">Pro</span><span class="what">20 reels a month, about 5 a week</span><span class="pr"><b>$800</b> a month</span><span class="was hol">$600 your first month</span></button></div></section>
 <section id="samples" class="samples page">
 <h2>What your clips turn into</h2>
@@ -160,7 +160,7 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 <div><dt>Unused reels roll over</dt><dd>Didn’t send clips one week? Reels you don’t use carry into the next month, once.</dd></div>
 <div><dt>The reels are yours</dt><dd>Post them anywhere, forever, even if you cancel. Music comes from tracks that are safe to post.</dd></div>
 <div><dt>What you send</dt><dd>Clips from your phone, a few photos, any ideas. No crew, no script. We do the cutting, captions, sound and music.</dd></div>
-<div class="hol"><dt>Holiday deal</dt><dd>Start a plan by December 31 and your first month is 25% off. Regular price from month two.</dd></div></dl></section>
+<div class="hol"><dt>Holiday deal</dt><dd>Start a plan by January 5 and your first month is 25% off. Regular price from month two.</dd></div></dl></section>
 <section class="close page if-buy">
 <h2>Questions first? Just ask.</h2>
 <p class="lede">Write back in the chat where we’ve been talking, or email <a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a>.</p><a class="cta startBtn" href="https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000?prefilled_promo_code=HOLIDAY25">Start my plan</a></section>
@@ -177,13 +177,13 @@ if (document.documentElement.className === 'free') {
 </script>
 <footer>
 <div class="page">
-<p>The free reel is one reel per business, with no card and no obligation. By starting a plan you agree that it renews automatically every month at the plan price shown above, charged to the card you add, until you cancel. The first month is charged the day you start. Cancel by texting us, emailing michaelpachecoediting@gmail.com, or using <a href="https://billing.stripe.com/p/login/dRm00j3JC0qyfXveLOgw000" target="_blank" rel="noopener">your plan page</a>, at least 7 days before your next bill; canceling stops the next bill and you keep any reels already delivered. The holiday price applies to the first month only, for plans started by December 31, 2026. Months already started are not refunded. If a payment fails, reels pause until it goes through.</p>
+<p>The free reel is one reel per business, with no card and no obligation. By starting a plan you agree that it renews automatically every month at the plan price shown above, charged to the card you add, until you cancel. The first month is charged the day you start. Cancel by texting us, emailing michaelpachecoediting@gmail.com, or using <a href="https://billing.stripe.com/p/login/dRm00j3JC0qyfXveLOgw000" target="_blank" rel="noopener">your plan page</a>, at least 7 days before your next bill; canceling stops the next bill and you keep any reels already delivered. The holiday price applies to the first month only, for plans started by January 5, 2027. Months already started are not refunded. If a payment fails, reels pause until it goes through.</p>
 <p>PBM, New York, NY.</p></div></footer>
 <script src="../js/reels.js"></script>
 <script>
 (function () {
   const STRIPE = { starter: 'https://buy.stripe.com/9B65kDfskddkaDbcDGgw001', growth: 'https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000', pro: 'https://buy.stripe.com/aFaeVd93Wflsh1zgTWgw002' };
-  const HOLIDAY_CODE = 'HOLIDAY25', HOLIDAY_END = new Date(2026, 11, 31, 23, 59, 59);
+  const HOLIDAY_CODE = 'HOLIDAY25', HOLIDAY_END = new Date(2027, 0, 5, 23, 59, 59);
   const PLANS = {
     starter: { name: 'Starter', price: 400, reels: 8, week: 2 },
     growth: { name: 'Growth', price: 540, reels: 12, week: 3 },
