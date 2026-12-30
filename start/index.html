@@ -105,7 +105,7 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 </style>
 <link rel="stylesheet" href="../css/corners.css">
 <link rel="stylesheet" href="../css/type.css">
-<style>.plan{border-radius:calc(20px*var(--k))}.thread>*{border-radius:calc(14px*var(--k))}.thread .us{border-bottom-left-radius:5px}.thread .me{border-bottom-right-radius:5px}.thread img,.thread .frame{border-radius:calc(10px*var(--k))}@supports (corner-shape:squircle){.plan,.thread>*,.thread img{corner-shape:squircle}}</style>
+<style>[hidden]{display:none!important}.plan{border-radius:calc(20px*var(--k))}.thread>*{border-radius:calc(14px*var(--k))}.thread .us{border-bottom-left-radius:5px}.thread .me{border-bottom-right-radius:5px}.thread img,.thread .frame{border-radius:calc(10px*var(--k))}@supports (corner-shape:squircle){.plan,.thread>*,.thread img{corner-shape:squircle}}</style>
 </head>
 <body>
 <div class="sky">
@@ -117,12 +117,13 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 <div class="hi if-free"><h1>Your first reel is free.</h1>
 <p class="intro">Send us one video, from your phone or already on your page. We send back a finished reel with captions, clean sound and music in 48 hours or less. No card, and you keep it either way.</p><a class="cta" href="/#free">Send my video</a>
 <p class="skip">Already got your free reel? <a href="#plans">Pick a plan</a></p></div>
-<div class="plan" id="plan" aria-live="polite">
+<noscript><p class="lede">Enable JavaScript to choose a plan, or message us for your exact checkout link.</p></noscript>
+<div class="plan" id="plan" aria-live="polite" hidden>
 <div class="pl">
 <h2 class="pn" data-f="name">Growth</h2>
 <p><span data-f="reels">12</span> reels a month, about <span data-f="week">3</span> a week</p></div>
 <p class="due"><b data-f="first">$405</b> today</p>
-<p class="bill"><span class="hol">That’s 25% off your first month. </span>Then <b data-f="price">$540</b> a month, starting <span data-f="bill">next month</span>.</p><a class="cta startBtn" href="https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000?prefilled_promo_code=HOLIDAY25">Start my plan</a>
+<p class="bill"><span class="hol">That’s 25% off your first month. </span>Then <b data-f="price">$540</b> a month, starting <span data-f="bill">next month</span>.</p><a class="cta startBtn" aria-disabled="true" hidden>Start my plan</a>
 <p class="safe">Your card is handled by Stripe and we never see the number. Cancel any time with 7 days’ notice, by text or on <a href="https://billing.stripe.com/p/login/dRm00j3JC0qyfXveLOgw000" target="_blank" rel="noopener">your plan page</a>.</p></div>
 </section><svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H1200V121H0Z"/></svg></div>
 <main>
@@ -163,7 +164,7 @@ main{display:flow-root;position:relative;margin-top:-1px;background:var(--bg)}
 <div class="hol"><dt>Holiday deal</dt><dd>Start a plan by January 5 and your first month is 25% off. Regular price from month two.</dd></div></dl></section>
 <section class="close page if-buy">
 <h2>Questions first? Just ask.</h2>
-<p class="lede">Write back in the chat where we’ve been talking, or email <a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a>.</p><a class="cta startBtn" href="https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000?prefilled_promo_code=HOLIDAY25">Start my plan</a></section>
+<p class="lede">Write back in the chat where we’ve been talking, or email <a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a>.</p><a class="cta startBtn" aria-disabled="true" hidden>Start my plan</a></section>
 <section class="close page if-free">
 <h2>Try one. Keep the reel either way.</h2>
 <p class="lede">Questions first? <a href="mailto:michaelpachecoediting@gmail.com">michaelpachecoediting@gmail.com</a></p><a class="cta" href="/#free">Send my video</a></section>
@@ -183,7 +184,7 @@ if (document.documentElement.className === 'free') {
 <script>
 (function () {
   const STRIPE = { starter: 'https://buy.stripe.com/9B65kDfskddkaDbcDGgw001', growth: 'https://buy.stripe.com/dRm00j3JC0qyfXveLOgw000', pro: 'https://buy.stripe.com/aFaeVd93Wflsh1zgTWgw002' };
-  const HOLIDAY_CODE = 'HOLIDAY25', HOLIDAY_END = new Date(2027, 0, 5, 23, 59, 59);
+  const HOLIDAY_CODE = 'HOLIDAY25', HOLIDAY_END = new Date('2027-01-06T04:59:59.999Z');
   const PLANS = {
     starter: { name: 'Starter', price: 400, reels: 8, week: 2 },
     growth: { name: 'Growth', price: 540, reels: 12, week: 3 },
@@ -200,11 +201,32 @@ if (document.documentElement.className === 'free') {
   if (!holiday) $$('.hol').forEach(e => e.remove());
   const opts = $$('.opt'), card = document.getElementById('plan'), due = card.querySelector('.due b');
 
+  const params = new URLSearchParams(location.search);
+  const ref = params.get('ref') || '';
+  const checkoutRef = /^pbm-(?:smb|dm)-\d+-(starter|growth|pro)$/.exec(ref);
+  const lockedPlan = checkoutRef && checkoutRef[1] === params.get('plan')?.toLowerCase()
+    ? checkoutRef[1] : '';
+  if (lockedPlan) {
+    for (const option of opts) option.disabled = option.dataset.plan !== lockedPlan;
+    document.getElementById('plans').append(Object.assign(document.createElement('p'), {
+      className: 'lede', textContent: 'To change your quoted plan, reply in the chat where we sent it.'
+    }));
+  }
+
   function select(key, focus, quiet) {
+    if (lockedPlan && key !== lockedPlan) return;
     const p = PLANS[key], first = holiday ? p.price * 0.75 : p.price;
     const v = { name: p.name, reels: p.reels, week: p.week, first: '$' + first, price: '$' + p.price, bill: nextBill() };
     $$('[data-f]').forEach(e => { e.textContent = v[e.dataset.f]; });
-    $$('.startBtn').forEach(b => { b.href = STRIPE[key] + (holiday ? '?prefilled_promo_code=' + HOLIDAY_CODE : ''); });
+    const url = new URL(STRIPE[key]);
+    if (holiday) url.searchParams.set('prefilled_promo_code', HOLIDAY_CODE);
+    if (checkoutRef && checkoutRef[1] === key) url.searchParams.set('client_reference_id', ref);
+    $$('.startBtn').forEach(b => {
+      b.href = url.href;
+      b.removeAttribute('aria-disabled');
+      b.hidden = false;
+    });
+    card.hidden = false;
     opts.forEach(o => {
       const on = o.dataset.plan === key;
       o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1;
@@ -229,9 +251,13 @@ if (document.documentElement.className === 'free') {
   });
 
   // links in messages: /start/?plan=starter, growth or pro. From the home page: ?pick=, same choice on the normal page
-  // capitals or a stray dot after the name still count
-  const get = k => ((location.search.match(new RegExp('[?&]' + k + '=(starter|growth|pro)', 'i')) || [])[1] || '').toLowerCase(), want = get('plan'), pick = get('pick');
-  select(PLANS[want] ? want : PLANS[pick] ? pick : 'growth', false, true);
+  const get = k => (params.get(k) || '').toLowerCase();
+  const want = get('plan'), pick = get('pick');
+  if (params.has('plan') && !Object.hasOwn(PLANS, want)) {
+    card.before(Object.assign(document.createElement('p'), { className: 'lede', textContent: 'That plan link is invalid. Pick a plan below or ask us for the correct link.' }));
+    return;
+  }
+  select(Object.hasOwn(PLANS, want) ? want : Object.hasOwn(PLANS, pick) ? pick : 'growth', false, true);
   if (!PLANS[want] && PLANS[pick]) {
     const show = () => card.scrollIntoView({ behavior: 'instant', block: 'center' });
     show(); addEventListener('load', show, { once: true });

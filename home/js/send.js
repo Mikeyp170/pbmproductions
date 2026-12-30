@@ -16,26 +16,42 @@
   document.querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy(b, TO); });
   const wrong = (i, say) => { const e = document.getElementById(i.id + '-err'); e.textContent = say; if (say) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return !say; };
   [link, who].forEach(i => i.addEventListener('input', () => wrong(i, '')));
-  let busy = false;
+  let busy = false, lastInput = '', requestId = '';
+  function videoURL(input) {
+    if (!input || /\s/.test(input)) return '';
+    try {
+      const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(input) ? input : 'https://' + input);
+      if (!/^https?:$/.test(u.protocol) || !/\.[a-z]{2,}$/i.test(u.hostname) ||
+          u.username || u.password || (u.pathname === '/' && !u.search)) return '';
+      return u.href;
+    } catch { return ''; }
+  }
+  const emailOK = w => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(w);
+  const handleOK = w => /^@[a-z0-9_](?:[a-z0-9_.]{0,28}[a-z0-9_])?$/i.test(w);
   f.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return; out.replaceChildren();
-    const v = link.value.trim(), w = who.value.trim();
-    const a = wrong(link, v ? '' : 'Paste a link to your video.'), b = wrong(who, w ? '' : 'Tell us where to send your reel.');
+    const v = videoURL(link.value.trim()), w = who.value.trim();
+    const a = wrong(link, v ? '' : 'Paste a public link to your video.'), b = wrong(who, emailOK(w) || handleOK(w) ? '' : 'Enter your email or Instagram @handle.');
     if (!a || !b) { (a ? who : link).focus(); return; }
     if (f.elements._honey.value) return;       // only a robot fills the hidden box
+    const currentInput = JSON.stringify([v, w.toLowerCase()]);
+    if (currentInput !== lastInput) {
+      lastInput = currentInput;
+      requestId = crypto.randomUUID();
+    }
     busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…';
     let ok = false; const stop = new AbortController(), late = setTimeout(() => stop.abort(), 20000);
     try {
       const r = await fetch(POST, { method: 'POST', signal: stop.signal, headers: { Accept: 'application/json' },   // a plain form post: one trip, no permission check first
-        body: new URLSearchParams({ access_key: KEY, subject: 'Free reel: ' + w.slice(0, 80), from_name: 'pbmedit.com', Video: v, 'Send it to': w, ...(/^\S+@\S+\.\S+$/.test(w) ? { email: w } : {}) }) });
+        body: new URLSearchParams({ access_key: KEY, subject: 'Free reel request ' + requestId, from_name: 'pbmedit.com', Video: v, 'Send it to': w, 'Request ID': requestId, ...(emailOK(w) ? { email: w } : {}) }) });
       const j = await r.json(); ok = r.ok && String(j.success) === 'true';
     } catch (x) {}
     clearTimeout(late); busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Send it';
     if (ok) {
-      const done = el('div', { className: 'done', tabIndex: -1 }, el('h3', { textContent: 'Got it.' }), el('p', { textContent: 'Your free reel goes to ' + w + '.' }));
+      const done = el('div', { className: 'done', tabIndex: -1 }, el('h3', { textContent: 'Got it.' }), el('p', { textContent: 'We’ll check the footage and reply to ' + w + ' with the next step.' }));
       done.setAttribute('role', 'status'); f.replaceWith(done); done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' }); return;
     }
-    const text = 'Hi Mike, here’s my video: ' + v + '\nSend it to: ' + w;
+    const text = 'Hi Mike, here’s my video: ' + v + '\nSend it to: ' + w + '\nRequest ID: ' + requestId;
     const b1 = el('button', { type: 'button', textContent: 'Copy my message' }), b2 = el('button', { type: 'button', textContent: 'Copy our email' });
     b1.onclick = () => copy(b1, text); b2.onclick = () => copy(b2, TO);
     out.append(el('p', {}, el('b', { textContent: 'That didn’t send.' }), ' Try again, or send it yourself:'), el('div', { className: 'ways' }, b1, b2,
