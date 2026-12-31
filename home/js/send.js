@@ -26,6 +26,27 @@
       return u.href;
     } catch { return ''; }
   }
+  // Pass only PBM's campaign labels. Never copy a full URL, referrer or arbitrary query data.
+  function campaignFields() {
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get('utm_source');
+    const medium = params.get('utm_medium');
+    const campaign = params.get('utm_campaign');
+    if (!source && !medium && !campaign && document.referrer) {
+      // Only a recognized network name leaves the browser. No cookies or persistent IDs.
+      try {
+        const host = new URL(document.referrer).hostname;
+        const networks = {'instagram.com':'instagram','facebook.com':'facebook','t.co':'x','x.com':'x','twitter.com':'x','reddit.com':'reddit','threads.net':'threads','threads.com':'threads','youtube.com':'youtube','linkedin.com':'linkedin','tiktok.com':'tiktok'};
+        const domain = Object.keys(networks).find(d => host === d || host.endsWith('.' + d));
+        if (domain) return { 'PBM campaign': networks[domain] + '/referral/unknown' };
+      } catch { /* Unknown referrer. Keep the form usable. */ }
+      return {};
+    }
+    if (!['instagram','x','email','reddit','threads','tiktok','youtube','linkedin','facebook','referral'].includes(source) ||
+        !['bio','dm','story','social','outreach','signature','referral'].includes(medium) ||
+        !['first_reel','samples','portfolio','pricing'].includes(campaign)) return {};
+    return { 'PBM campaign': [source, medium, campaign].join('/') };
+  }
   const emailOK = w => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(w);
   const handleOK = w => /^@[a-z0-9_](?:[a-z0-9_.]{0,28}[a-z0-9_])?$/i.test(w);
   f.addEventListener('submit', async e => {
@@ -43,7 +64,7 @@
     let ok = false; const stop = new AbortController(), late = setTimeout(() => stop.abort(), 20000);
     try {
       const r = await fetch(POST, { method: 'POST', signal: stop.signal, headers: { Accept: 'application/json' },   // a plain form post: one trip, no permission check first
-        body: new URLSearchParams({ access_key: KEY, subject: 'Free reel request ' + requestId, from_name: 'pbmedit.com', Video: v, 'Send it to': w, 'Request ID': requestId, ...(emailOK(w) ? { email: w } : {}) }) });
+        body: new URLSearchParams({ access_key: KEY, subject: 'Free reel request ' + requestId, from_name: 'pbmedit.com', Video: v, 'Send it to': w, 'Request ID': requestId, ...campaignFields(), ...(emailOK(w) ? { email: w } : {}) }) });
       const j = await r.json(); ok = r.ok && String(j.success) === 'true';
     } catch (x) {}
     clearTimeout(late); busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Send it';
